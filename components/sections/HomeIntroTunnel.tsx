@@ -7,18 +7,18 @@ import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 
 const WALL_TEXT = Array(12).fill('AGENS').join(' ') + ' ';
 
-/** Cada pared lleva dos filas: una pesada en blanco roto y una fina en rojo. */
+/** Cada pared lleva tres filas que alternan trazo pesado en blanco roto y trazo fino en rojo. */
 const WALLS = [
-  { side: 'top', rows: ['bold', 'thin'] },
-  { side: 'bottom', rows: ['thin', 'bold'] },
-  { side: 'left', rows: ['bold', 'thin'] },
-  { side: 'right', rows: ['thin', 'bold'] },
+  { side: 'top', rows: ['bold', 'thin', 'bold'] },
+  { side: 'bottom', rows: ['thin', 'bold', 'thin'] },
+  { side: 'left', rows: ['bold', 'thin', 'bold'] },
+  { side: 'right', rows: ['thin', 'bold', 'thin'] },
 ] as const;
 
 function ReelVideo() {
   return (
     <video
-      className="block h-full w-full object-cover"
+      className="tunnel-reel block h-full w-full object-cover"
       autoPlay
       muted
       loop
@@ -34,7 +34,7 @@ function ReelVideo() {
 
 /**
  * Apertura de la home: un túnel de tipografía "AGENS" que el scroll atraviesa
- * hasta que el reel, al fondo, ocupa toda la pantalla.
+ * hasta que el reel, al fondo, queda en un marco redondeado debajo del header.
  */
 export function HomeIntroTunnel() {
   const t = useTranslations('Hero');
@@ -45,7 +45,7 @@ export function HomeIntroTunnel() {
     target: sectionRef,
     offset: ['start start', 'end end'],
   });
-  // El túnel termina de abrirse antes del final, así el reel queda un momento a pantalla completa
+  // El túnel termina de abrirse antes del final, así el reel queda un momento quieto en su marco
   const progress = useTransform(scrollYProgress, [0, 0.85], [0, 1], { clamp: true });
   const hintOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0], { clamp: true });
 
@@ -57,7 +57,7 @@ export function HomeIntroTunnel() {
 
   if (reduceMotion) {
     return (
-      <section id="hero" className="relative -mt-[129px] h-screen w-full overflow-hidden" aria-label="Hero">
+      <section id="hero" className="tunnel-end-static relative -mt-[129px] h-screen w-full overflow-hidden bg-black" aria-label="Hero">
         <ReelVideo />
       </section>
     );
@@ -76,7 +76,7 @@ export function HomeIntroTunnel() {
               <div className="absolute inset-0 flex flex-col justify-around">
                 {wall.rows.map((weight, index) => (
                   <span
-                    key={weight}
+                    key={index}
                     className={`tunnel-row ${weight === 'thin' ? 'font-extralight text-red' : ''} ${
                       index % 2 === 1 ? 'tunnel-row-reverse' : ''
                     }`}

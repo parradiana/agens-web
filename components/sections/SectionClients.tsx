@@ -18,7 +18,7 @@ export function SectionClients() {
     >
       <div className="px-4 md:px-[50px]">
         <p className="mb-[3vh] font-sans text-[12px] uppercase md:text-[clamp(12px,1.1vw,17px)]">{t('clientsTitle')}</p>
-        <h2 className="font-sans text-[clamp(46px,9vw,180px)] font-bold uppercase leading-[0.86] tracking-[-0.06em]">
+        <h2 className="font-sans text-[clamp(38px,7vw,140px)] font-bold uppercase leading-[0.86] tracking-[-0.06em]">
           {lead}
           <span className="font-extralight text-red">{accent}</span>
           {tail}

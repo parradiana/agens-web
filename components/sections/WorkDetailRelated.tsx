@@ -46,14 +46,14 @@ export function WorkDetailRelated({ works }: WorkDetailRelatedProps) {
             >
               <Link
                 href={{ pathname: '/trabajos/[id]', params: { id: work.slug } }}
-                className="group flex flex-col transition-transform duration-500 ease-out hover:-translate-y-2"
+                className="group flex flex-col"
               >
                 {work.previewUrl ? (
                   <ImageWithSkeleton
                     src={work.previewUrl}
                     alt={`${work.brand} — ${work.title}`}
                     fill
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.08]"
+                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-transform group-hover:scale-[1.06]"
                     sizes="(max-width: 768px) 100vw, 33vw"
                     wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] aspect-[529/343] w-full"
                   />
@@ -61,7 +61,7 @@ export function WorkDetailRelated({ works }: WorkDetailRelatedProps) {
                   <div className="aspect-[529/343] w-full rounded-[clamp(12px,1.3vw,22px)] bg-[#121212]" />
                 )}
 
-                <p className="mt-[clamp(10px,1.2vw,20px)] origin-left font-sans text-[clamp(30px,3.6vw,68px)] font-bold uppercase leading-[0.84] tracking-[-0.06em] text-red transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                <p className="mt-[clamp(10px,1.2vw,20px)] origin-left font-sans text-[clamp(30px,3.6vw,68px)] font-bold uppercase leading-[0.84] tracking-[-0.06em] text-red transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-[0.06em]">
                   {work.brand}
                 </p>
                 <div className="mt-[1.2vh] flex items-baseline justify-between gap-4 border-t border-off-white/25 pt-[1.2vh]">

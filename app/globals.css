@@ -88,12 +88,12 @@ body:is([data-theme="dark"], :has([data-dark-page])) header.fixed::before {
   }
 }
 
-body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="border-black"]:not([data-mobile-menu] *) {
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="border-black"] {
   border-color: var(--color-white);
   color:        var(--color-white);
 }
 
-body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="bg-black"]:not([data-mobile-menu] *) {
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="bg-black"] {
   background-color: var(--color-white);
   color:            var(--color-black);
 }

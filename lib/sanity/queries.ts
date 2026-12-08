@@ -2,7 +2,7 @@ import { groq } from 'next-sanity'
 
 // Home - trabajos destacados para la grilla
 export const FEATURED_WORKS_QUERY = groq`
-  *[_type == "work" && featured == true] | order(_createdAt desc) {
+  *[_type == "work" && featured == true] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,
@@ -13,7 +13,7 @@ export const FEATURED_WORKS_QUERY = groq`
 
 // /works - listado completo
 export const ALL_WORKS_QUERY = groq`
-  *[_type == "work"] | order(_createdAt desc) {
+  *[_type == "work"] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,

@@ -206,14 +206,17 @@ function LogoVolume({ scrollProgress, onReady }: { scrollProgress: MotionValue<n
   return <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />;
 }
 
-/** Cargador chico mientras se arma el volumen 3D: un aro que gira y se va cuando aparece la "A". */
+/** Mientras se arma el volumen 3D se ve la animación "Expect the unexpected" del sitio; se va cuando aparece la "A". */
 function LogoLoader({ hidden }: { hidden: boolean }) {
   return (
-    <span
-      className={`absolute left-1/2 top-1/2 -ml-[15px] -mt-[15px] block h-[30px] w-[30px] animate-spin rounded-full border-2 border-off-white/15 border-t-red transition-opacity duration-300 ${
+    // eslint-disable-next-line @next/next/no-img-element -- GIF animado: el optimizador lo dejaría fijo
+    <img
+      src="/loading/video-loading.gif"
+      alt=""
+      aria-hidden="true"
+      className={`absolute left-1/2 top-1/2 h-[min(46vh,80vw)] w-auto -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
         hidden ? 'opacity-0' : 'opacity-100'
       }`}
-      aria-hidden="true"
     />
   );
 }

@@ -14,7 +14,7 @@ import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 /** Contornos del isotipo "A" de Agens (viewBox 1579.5 × 1608.25): borde exterior y triángulo interior. */
 const LOGO_WIDTH = 1579.5;
 const LOGO_HEIGHT = 1608.25;
-const LOGO_CONTOURS: { vertices: [number, number][]; samples: number }[] = [
+const LOGO_CONTOURS: { vertices: [number, number][] }[] = [
   {
     vertices: [
       [812.11, 0],
@@ -25,7 +25,6 @@ const LOGO_CONTOURS: { vertices: [number, number][]; samples: number }[] = [
       [971.85, 1608.25],
       [1579.5, 1608.25],
     ],
-    samples: 150,
   },
   {
     vertices: [
@@ -33,218 +32,173 @@ const LOGO_CONTOURS: { vertices: [number, number][]; samples: number }[] = [
       [570.59, 766.11],
       [698.38, 1016.58],
     ],
-    samples: 36,
   },
 ];
 
 const RED = '#D4170A';
 /** Escala con la que el reel arranca, chico, detrás del isotipo. */
 const REEL_START_SCALE = 0.16;
-/** Duración (ms) del armado inicial: las líneas arrancan desordenadas y forman la A. */
-const INTRO_DURATION = 2200;
+/** Espesor del volumen, en unidades del viewBox del isotipo. */
+const LOGO_DEPTH = 300;
+/** Velocidad de giro en reposo y con el cursor encima (radianes por segundo). */
+const SPIN_IDLE = 0.45;
+const SPIN_HOVER = 3.2;
+/** Duración (s) de la entrada: el isotipo llega girando y creciendo. */
+const INTRO_DURATION = 1.6;
 
-interface LogoPoint {
-  contour: number;
-  /** Posición dentro del isotipo, normalizada 0–1 */
-  homeX: number;
-  homeY: number;
-  /** Posición desordenada, normalizada 0–1 respecto de la pantalla */
-  scatterX: number;
-  scatterY: number;
-  phase: number;
-  chaos: number;
-}
-
-/** Generador determinista: el desorden es el mismo en cada carga. */
-function createRandom(seed: number) {
-  let state = seed;
-
-  return () => {
-    state = (state * 1664525 + 1013904223) % 4294967296;
-
-    return state / 4294967296;
-  };
-}
-
-/** Reparte puntos a distancia pareja a lo largo de cada contorno cerrado. */
-function buildPoints(): LogoPoint[] {
-  const random = createRandom(7);
-  const points: LogoPoint[] = [];
-
-  LOGO_CONTOURS.forEach(({ vertices, samples }, contour) => {
-    const lengths = vertices.map(([x, y], index) => {
-      const [nextX, nextY] = vertices[(index + 1) % vertices.length];
-
-      return Math.hypot(nextX - x, nextY - y);
-    });
-    const total = lengths.reduce((sum, length) => sum + length, 0);
-
-    // Cada lado arranca exacto en su vértice, así las esquinas del isotipo quedan filosas
-    vertices.forEach(([x, y], edge) => {
-      const [nextX, nextY] = vertices[(edge + 1) % vertices.length];
-      const edgeSamples = Math.max(Math.round((samples * lengths[edge]) / total), 1);
-
-      for (let sample = 0; sample < edgeSamples; sample += 1) {
-        const ratio = sample / edgeSamples;
-
-        points.push({
-          contour,
-          homeX: (x + (nextX - x) * ratio) / LOGO_WIDTH,
-          homeY: (y + (nextY - y) * ratio) / LOGO_HEIGHT,
-          scatterX: random() * 1.3 - 0.15,
-          scatterY: random() * 1.3 - 0.15,
-          phase: random() * Math.PI * 2,
-          chaos: 1,
-        });
-      }
-    });
-  });
-
-  return points;
-}
-
-function easeInOut(value: number) {
-  return value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2;
+function easeOut(value: number) {
+  return 1 - Math.pow(1 - value, 3);
 }
 
 /**
- * Dibuja el isotipo como una línea de puntos unidos: desordenados forman una maraña,
- * ordenados forman la A. El mouse desarma la zona por la que pasa y el scroll la desarma entera.
+ * El isotipo como un volumen rojo que gira solo. Se inclina hacia el cursor, una luz lo sigue
+ * y, al pasarle por encima, acelera el giro. Con el scroll se viene encima de la cámara.
  */
-function LogoCanvas({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+function LogoVolume({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
 
-    if (!canvas || !context) {
+    if (!canvas) {
       return;
     }
 
-    const points = buildPoints();
-    const pointer = { x: -1, y: -1, movedAt: 0 };
-    const startedAt = performance.now();
-    let width = 0;
-    let height = 0;
-    let frame = 0;
+    let disposed = false;
+    let cleanup = () => {};
 
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.movedAt = performance.now();
-    };
-
-    const draw = (now: number) => {
-      frame = requestAnimationFrame(draw);
-
-      const scroll = scrollProgress.get();
-
-      if (scroll >= 0.62) {
-        context.clearRect(0, 0, width, height);
-
+    // La librería 3D se carga aparte, así no pesa en el resto del sitio
+    import('three').then((THREE) => {
+      if (disposed) {
         return;
       }
 
-      // El isotipo ocupa el centro, debajo del header
-      const logoHeight = Math.min(height * 0.64, (width * 0.8 * LOGO_HEIGHT) / LOGO_WIDTH);
-      const logoWidth = (logoHeight * LOGO_WIDTH) / LOGO_HEIGHT;
-      const left = (width - logoWidth) / 2;
-      const top = (height - logoHeight) / 2 + height * 0.04;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      const cameraDistance = 10;
 
-      const intro = 1 - easeInOut(Math.min((now - startedAt) / INTRO_DURATION, 1));
-      const scrollChaos = Math.min(Math.max((scroll - 0.03) / 0.4, 0), 1);
-      const pointerStrength = Math.max(1 - (now - pointer.movedAt) / 900, 0);
-      const pointerRadius = Math.min(width, height) * 0.2;
+      camera.position.z = cameraDistance;
 
-      let order = 1;
+      // Contornos del SVG (el eje Y del SVG crece hacia abajo, acá hacia arriba)
+      const [outer, inner] = LOGO_CONTOURS.map(({ vertices }) =>
+        vertices.map(([x, y]) => new THREE.Vector2(x, LOGO_HEIGHT - y)),
+      );
+      const shape = new THREE.Shape(outer);
 
-      const positions = points.map((point) => {
-        const homeX = left + point.homeX * logoWidth;
-        const homeY = top + point.homeY * logoHeight;
+      shape.holes.push(new THREE.Path(inner));
 
-        const distance = Math.hypot(homeX - pointer.x, homeY - pointer.y);
-        const pointerChaos = pointer.x < 0 ? 0 : Math.max(1 - distance / pointerRadius, 0) * pointerStrength * 0.5;
-        const target = Math.max(intro, scrollChaos, pointerChaos);
-
-        point.chaos += (target - point.chaos) * 0.07;
-        order = Math.min(order, 1 - point.chaos);
-
-        const drift = now / 2600 + point.phase;
-        const scatterX = point.scatterX * width + Math.cos(drift) * 26;
-        const scatterY = point.scatterY * height + Math.sin(drift * 1.3) * 26;
-        const mix = easeInOut(point.chaos);
-
-        return {
-          contour: point.contour,
-          x: homeX + (scatterX - homeX) * mix,
-          y: homeY + (scatterY - homeY) * mix,
-        };
+      const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: LOGO_DEPTH,
+        bevelEnabled: true,
+        bevelThickness: 14,
+        bevelSize: 10,
+        bevelSegments: 3,
       });
 
-      context.clearRect(0, 0, width, height);
+      geometry.center();
 
-      const path = new Path2D();
+      const material = new THREE.MeshStandardMaterial({ color: RED, metalness: 0.15, roughness: 0.42 });
+      const mesh = new THREE.Mesh(geometry, material);
+      const pivot = new THREE.Group();
 
-      LOGO_CONTOURS.forEach((_, contour) => {
-        const contourPoints = positions.filter((position) => position.contour === contour);
+      pivot.add(mesh);
+      scene.add(pivot);
 
-        contourPoints.forEach((position, index) => {
-          if (index === 0) {
-            path.moveTo(position.x, position.y);
-          } else {
-            path.lineTo(position.x, position.y);
-          }
-        });
-        path.closePath();
-      });
+      const cursorLight = new THREE.PointLight(0xffffff, 60, 0, 2);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
 
-      // Recién cuando todos los puntos están en su lugar la A se llena de rojo
-      const fill = Math.pow(Math.max(order, 0), 6);
+      keyLight.position.set(-3, 4, 6);
+      cursorLight.position.set(0, 0, 4);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55), keyLight, cursorLight);
 
-      if (fill > 0.01) {
-        context.globalAlpha = fill;
-        context.fillStyle = RED;
-        context.fill(path, 'evenodd');
-      }
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2(0, 0);
+      const clock = new THREE.Clock();
+      let hasPointer = false;
+      let baseScale = 1;
+      let spin = 0;
+      let spinSpeed = SPIN_IDLE;
+      let hoverScale = 1;
+      let tiltX = 0;
+      let tiltY = 0;
+      let frame = 0;
 
-      context.globalAlpha = 1;
-      context.strokeStyle = RED;
-      context.lineWidth = 1.4;
-      context.lineJoin = 'round';
-      context.stroke(path);
+      const resize = () => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
 
-      context.fillStyle = RED;
-      context.globalAlpha = 1 - fill;
-      positions.forEach((position, index) => {
-        if (index % 3 === 0) {
-          context.beginPath();
-          context.arc(position.x, position.y, 2.6, 0, Math.PI * 2);
-          context.fill();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        // El isotipo ocupa hasta el 56% del alto o el 60% del ancho, lo que quede más chico
+        const visibleHeight = 2 * cameraDistance * Math.tan((camera.fov * Math.PI) / 360);
+        const visibleWidth = visibleHeight * camera.aspect;
+
+        baseScale = Math.min((visibleHeight * 0.56) / LOGO_HEIGHT, (visibleWidth * 0.6) / LOGO_WIDTH);
+      };
+
+      const onPointerMove = (event: PointerEvent) => {
+        pointer.set((event.clientX / window.innerWidth) * 2 - 1, -(event.clientY / window.innerHeight) * 2 + 1);
+        hasPointer = true;
+      };
+
+      const draw = () => {
+        frame = requestAnimationFrame(draw);
+
+        const delta = Math.min(clock.getDelta(), 0.05);
+        const scroll = scrollProgress.get();
+
+        if (scroll >= 0.62) {
+          return;
         }
-      });
-      context.globalAlpha = 1;
-    };
 
-    resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    frame = requestAnimationFrame(draw);
+        let hovered = false;
+
+        if (hasPointer) {
+          raycaster.setFromCamera(pointer, camera);
+          hovered = raycaster.intersectObject(mesh).length > 0;
+        }
+
+        // Sobre el isotipo el giro se acelera y el volumen crece apenas; al salir vuelve solo a su ritmo
+        spinSpeed += ((hovered ? SPIN_HOVER : SPIN_IDLE) - spinSpeed) * Math.min(delta * 3, 1);
+        hoverScale += ((hovered ? 1.08 : 1) - hoverScale) * Math.min(delta * 5, 1);
+        spin += spinSpeed * delta;
+
+        tiltX += (-pointer.y * 0.32 - tiltX) * Math.min(delta * 4, 1);
+        tiltY += (pointer.x * 0.45 - tiltY) * Math.min(delta * 4, 1);
+
+        const intro = easeOut(Math.min(clock.elapsedTime / INTRO_DURATION, 1));
+        const scrollPush = Math.min(Math.max(scroll / 0.6, 0), 1);
+
+        pivot.rotation.set(tiltX, spin + tiltY + (1 - intro) * -2.4 + scrollPush * 1.6, 0);
+        pivot.scale.setScalar(baseScale * hoverScale * (0.55 + 0.45 * intro) * (1 + scrollPush * 2.6));
+        pivot.position.y = -0.25;
+        cursorLight.position.set(pointer.x * 5, pointer.y * 3, 4);
+
+        renderer.render(scene, camera);
+      };
+
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      frame = requestAnimationFrame(draw);
+
+      cleanup = () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('resize', resize);
+        window.removeEventListener('pointermove', onPointerMove);
+        geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+      };
+    });
 
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', onPointerMove);
+      disposed = true;
+      cleanup();
     };
   }, [scrollProgress]);
 
@@ -269,8 +223,8 @@ function ReelVideo() {
 }
 
 /**
- * Apertura de la home: el isotipo "A" de Agens se arma a partir de una maraña de líneas rojas.
- * Al scrollear, las líneas se desarman y el reel crece desde el centro hasta su marco redondeado.
+ * Apertura de la home: el isotipo "A" de Agens como un volumen rojo que gira.
+ * Al scrollear, el isotipo se viene encima y el reel crece desde el centro hasta su marco redondeado.
  */
 export function HomeIntroLetter() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -311,7 +265,7 @@ export function HomeIntroLetter() {
         </div>
 
         <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: logoOpacity }}>
-          <LogoCanvas scrollProgress={scrollYProgress} />
+          <LogoVolume scrollProgress={scrollYProgress} />
         </motion.div>
       </div>
     </section>

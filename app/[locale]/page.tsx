@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { HomeAwards } from '@/components/sections/HomeAwards';
 import { HomeManifesto } from '@/components/sections/HomeManifesto';
 import { HomeIntroTunnel } from '@/components/sections/HomeIntroTunnel';
 import { HomeWorksShowcase } from '@/components/sections/HomeWorksShowcase';
@@ -28,6 +29,7 @@ export default async function HomePage({ params }: Props) {
       <HomeIntroTunnel />
       <HomeWorksShowcase />
       <HomeManifesto />
+      <HomeAwards />
       {/* Secciones del diseño anterior: conservan su fondo claro hasta que cada una se reemplace */}
       <div className="bg-off-white text-black">
         <SectionClients />

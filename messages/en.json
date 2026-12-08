@@ -63,7 +63,37 @@
     "rotateHint": "Rotate your phone to see it in full",
     "rotateSkip": "Watch anyway",
     "manifestoLabel": "//who we are",
-    "manifesto": "To create *ideas* _that_ *transcend* formats _and_ stand _the_ test _of_ *time*"
+    "manifesto": "To create *ideas* _that_ *transcend* formats _and_ stand _the_ test _of_ *time*",
+    "awards": {
+      "label": "[2026 awards]",
+      "heading": "Ideas that also win",
+      "items": {
+        "diente": {
+          "festival": "Diente 2026",
+          "prize": "Diente",
+          "category": "Top prize · General",
+          "campaign": "Realfluencers"
+        },
+        "effieGold": {
+          "festival": "Effie Argentina 2026",
+          "prize": "Effie Gold",
+          "category": "Influencer Marketing",
+          "campaign": "Las 4 puertas hacia el orden interior"
+        },
+        "effieSilver": {
+          "festival": "Effie Argentina 2026",
+          "prize": "Effie Silver",
+          "category": "Furniture & appliances",
+          "campaign": "Winter Victims"
+        },
+        "effieBronze": {
+          "festival": "Effie Argentina 2026",
+          "prize": "Effie Bronze",
+          "category": "Transport, travel & tourism",
+          "campaign": "El viaje de Macaya"
+        }
+      }
+    }
   },
   "WorksPage": {
     "viewMore": "View more",

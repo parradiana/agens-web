@@ -19,6 +19,8 @@ export const HERO_REEL_VIDEO = bucketUrl('hero-reel-home.mp4');
 export const HERO_REEL_POSTER = '/hero-poster.webp';
 
 export const ABOUT_GIF = bucketUrl('gif-nosotros.gif');
+/** La misma animación como video: se ve igual y pesa una cuarta parte */
+export const ABOUT_VIDEO = bucketUrl('video-nosotros.mp4');
 
 
 /* ── Client Logos ──────────────────────────────────────────────── */

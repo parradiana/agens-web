@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AboutHero } from '@/components/sections/AboutHero';
+import { AboutStory } from '@/components/sections/AboutStory';
 import { AwardsSequence } from '@/components/sections/AwardsSequence';
 import { HomeFooter } from '@/components/sections/HomeFooter';
 import { DarkTheme } from '@/components/ui/DarkTheme';
@@ -27,6 +28,7 @@ export default async function NosotrosPage({ params }: Props) {
       <DarkTheme />
       <AboutHero />
       <AwardsSequence />
+      <AboutStory />
       <HomeFooter />
     </>
   );

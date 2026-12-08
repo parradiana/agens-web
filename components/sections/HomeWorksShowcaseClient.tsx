@@ -1,13 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { bucketUrl } from '@/lib/assets';
+import { RotateHint } from '@/components/ui/RotateHint';
+import { usePortraitPhone } from '@/lib/use-portrait-phone';
 import type { FeaturedWork } from '@/lib/sanity/types';
 
-const PORTRAIT_QUERY = '(max-width: 767px) and (orientation: portrait)';
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 type Direction = 1 | -1;
@@ -42,22 +42,6 @@ const brandVariants: Variants = {
   exit: { y: '40%', skewY: 4, opacity: 0 },
 };
 
-function subscribePortrait(onChange: () => void) {
-  const query = window.matchMedia(PORTRAIT_QUERY);
-  query.addEventListener('change', onChange);
-  return () => {
-    query.removeEventListener('change', onChange);
-  };
-}
-
-function getPortrait() {
-  return window.matchMedia(PORTRAIT_QUERY).matches;
-}
-
-function getPortraitOnServer() {
-  return false;
-}
-
 function pad(value: number) {
   return String(value).padStart(2, '0');
 }
@@ -74,7 +58,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const inView = useInView(sectionRef, { amount: 0.35 });
-  const isPortrait = useSyncExternalStore(subscribePortrait, getPortrait, getPortraitOnServer);
+  const isPortrait = usePortraitPhone();
 
   const [slide, setSlide] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
   const [muted, setMuted] = useState(true);
@@ -280,24 +264,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
             )}
 
             {showRotate && (
-              <div className="absolute inset-0 z-[8] flex flex-col items-center justify-end bg-black pb-[22%]">
-                <video
-                  src={bucketUrl(`rotar/rotar-${locale}.mp4`)}
-                  autoPlay
-                  muted
-                  playsInline
-                  onEnded={() => setRotateSeenSlug(work.slug)}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  aria-label={t('rotateHint')}
-                />
-                <button
-                  type="button"
-                  onClick={() => setRotateSkipped(true)}
-                  className="relative cursor-pointer border-b border-current font-sans text-[12px] uppercase opacity-70"
-                >
-                  {t('rotateSkip')}
-                </button>
-              </div>
+              <RotateHint onDone={() => setRotateSeenSlug(work.slug)} onSkip={() => setRotateSkipped(true)} />
             )}
           </motion.div>
         </AnimatePresence>

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { CoverImage } from '@/components/ui/CoverImage';
 import { AwardIcon } from '@/components/ui/AwardIcon';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
@@ -65,7 +66,7 @@ export function HomeAwardsCards() {
                 />
                 <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-[clamp(12px,1.3vw,22px)] bg-black">
                   {festival.cover && (
-                    <Image
+                    <CoverImage
                       src={festival.cover}
                       alt=""
                       fill

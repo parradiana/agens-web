@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import Image from 'next/image';
+import { CoverImage } from '@/components/ui/CoverImage';
 import { Link } from '@/i18n/navigation';
 
 interface Props {
@@ -35,6 +35,9 @@ export function WorkTile({
   const brandSize = featured
     ? `clamp(40px, min(11vw, ${(140 / Math.max(brand.length, 1)).toFixed(1)}vw), 220px)`
     : `clamp(32px, min(6.4vw, ${(72 / Math.max(brand.length, 1)).toFixed(1)}vw), 120px)`;
+  // El renglón de la marca mide siempre lo que el nombre más grande posible:
+  // así la línea y el título quedan a la misma altura en las dos columnas
+  const brandRowHeight = featured ? 'calc(clamp(40px, 11vw, 220px) * 0.84)' : 'calc(clamp(32px, 6.4vw, 120px) * 0.84)';
 
   return (
     <article
@@ -48,7 +51,7 @@ export function WorkTile({
           }`}
         >
           {portadaUrl && (
-            <Image
+            <CoverImage
               src={portadaUrl}
               alt=""
               fill
@@ -64,12 +67,14 @@ export function WorkTile({
           </span>
         </div>
 
-        <h2
-          className="mt-[clamp(10px,1.2vw,20px)] whitespace-nowrap font-sans font-bold uppercase leading-[0.84] tracking-[-0.06em] text-[var(--accent)]"
-          style={{ fontSize: brandSize }}
-        >
-          {brand}
-        </h2>
+        <div className="mt-[clamp(10px,1.2vw,20px)] flex items-end" style={{ height: brandRowHeight }}>
+          <h2
+            className="whitespace-nowrap font-sans font-bold uppercase leading-[0.84] tracking-[-0.06em] text-[var(--accent)]"
+            style={{ fontSize: brandSize }}
+          >
+            {brand}
+          </h2>
+        </div>
         <div className="mt-[1.2vh] flex items-baseline justify-between gap-6 border-t border-off-white/25 pt-[1.2vh]">
           <p className="font-sans text-[clamp(15px,1.4vw,24px)] text-off-white">{title}</p>
           {date && <p className="shrink-0 font-sans text-[12px] uppercase text-off-white/55">{date}</p>}

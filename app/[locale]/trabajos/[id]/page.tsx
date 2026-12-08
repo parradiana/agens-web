@@ -35,7 +35,12 @@ async function resolveCaseVideoUrl(work: WorkDetail): Promise<string | undefined
   }
 
   const candidate = work.heroVideoUrl.replace('/hero-', '/caso-');
-  const response = await fetch(candidate, { method: 'HEAD', next: { revalidate: 300 } }).catch(() => null);
+  const response = await fetch(candidate, {
+    method: 'HEAD',
+    next: { revalidate: 300 },
+    // El bucket a veces demora: la página no espera más que esto por un video opcional
+    signal: AbortSignal.timeout(4000),
+  }).catch(() => null);
 
   return response?.ok ? candidate : undefined;
 }

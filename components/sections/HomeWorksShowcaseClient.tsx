@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } f
 import Image, { getImageProps } from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { RotateHint } from '@/components/ui/RotateHint';
+import { ReelPlayer } from '@/components/ui/ReelPlayer';
+import { enterLandscapeFullscreen, exitLandscapeFullscreen } from '@/lib/landscape-fullscreen';
 import { usePortraitPhone } from '@/lib/use-portrait-phone';
 import type { FeaturedWork } from '@/lib/sanity/types';
 
@@ -69,15 +70,12 @@ export function HomeWorksShowcaseClient({ works }: Props) {
   const [slide, setSlide] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [reelStarted, setReelStarted] = useState(false);
-  const [rotateSkipped, setRotateSkipped] = useState(false);
-  const [rotateSeenSlug, setRotateSeenSlug] = useState<string | null>(null);
+  const [reelOpen, setReelOpen] = useState(false);
 
   const total = works.length;
   const work = works[slide.index];
   const title = work.title[locale];
   const accent = work.accentColor || 'var(--color-red)';
-  const showRotate = isPortrait && !rotateSkipped && rotateSeenSlug !== work.slug;
   // Los nombres largos se achican para no salirse de la pantalla
   const brandSize = `clamp(28px, min(11.5vw, ${(150 / Math.max(work.brand.length, 1)).toFixed(1)}vw), 260px)`;
 
@@ -92,7 +90,6 @@ export function HomeWorksShowcaseClient({ works }: Props) {
       });
       setMuted(true);
       setPaused(false);
-      setReelStarted(false);
     },
     [total],
   );
@@ -103,15 +100,15 @@ export function HomeWorksShowcaseClient({ works }: Props) {
     if (!video) {
       return;
     }
-    if (!inView || paused) {
+    if (!inView || paused || reelOpen) {
       video.pause();
       return;
     }
     video.play().catch(() => {});
-  }, [inView, paused, slide.index, nearView]);
+  }, [inView, paused, reelOpen, slide.index, nearView]);
 
   useEffect(() => {
-    if (!inView) {
+    if (!inView || reelOpen) {
       return;
     }
     function onKeyDown(event: KeyboardEvent) {
@@ -126,7 +123,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [inView, goTo, slide.index]);
+  }, [inView, reelOpen, goTo, slide.index]);
 
   // Deja lista la portada de los trabajos vecinos para que el cambio no muestre un cuadro vacío
   useEffect(() => {
@@ -153,17 +150,18 @@ export function HomeWorksShowcaseClient({ works }: Props) {
     }
   }
 
+  // El reel se abre por encima de la página; en un teléfono en vertical intenta además pantalla completa horizontal
   function playReel() {
-    const video = videoRef.current;
-    if (video) {
-      video.currentTime = 0;
-      video.muted = false;
-      video.play().catch(() => {});
+    if (isPortrait) {
+      enterLandscapeFullscreen();
     }
-    setMuted(false);
-    setPaused(false);
-    setReelStarted(true);
+    setReelOpen(true);
   }
+
+  const closeReel = useCallback(() => {
+    exitLandscapeFullscreen();
+    setReelOpen(false);
+  }, []);
 
   return (
     <section
@@ -239,7 +237,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
               />
             )}
 
-            {work.heroVideoUrl && !reelStarted && !showRotate && (
+            {work.heroVideoUrl && (
               <button
                 type="button"
                 onClick={playReel}
@@ -271,9 +269,6 @@ export function HomeWorksShowcaseClient({ works }: Props) {
               </div>
             )}
 
-            {showRotate && (
-              <RotateHint onDone={() => setRotateSeenSlug(work.slug)} onSkip={() => setRotateSkipped(true)} />
-            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -332,6 +327,9 @@ export function HomeWorksShowcaseClient({ works }: Props) {
           </button>
         ))}
       </div>
+      {reelOpen && work.heroVideoUrl && (
+        <ReelPlayer src={work.heroVideoUrl} poster={work.portadaUrl} title={`${work.brand} — ${title}`} onClose={closeReel} />
+      )}
     </section>
   );
 }

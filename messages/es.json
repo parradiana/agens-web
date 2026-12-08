@@ -57,6 +57,7 @@
     "nextWork": "Trabajo siguiente",
     "goToWork": "Ir al trabajo {number}: {brand}",
     "playReel": "Play reel",
+    "closeReel": "Cerrar video",
     "playVideo": "Reproducir",
     "pauseVideo": "Pausa",
     "soundOn": "Activar sonido",

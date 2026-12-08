@@ -77,7 +77,7 @@ export function HomeIntroTunnel() {
                 {wall.rows.map((weight, index) => (
                   <span
                     key={index}
-                    className={`tunnel-row ${weight === 'thin' ? 'font-extralight text-red' : ''} ${
+                    className={`tunnel-row ${weight === 'thin' ? 'font-extralight' : ''} ${
                       index % 2 === 1 ? 'tunnel-row-reverse' : ''
                     }`}
                   >

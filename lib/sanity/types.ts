@@ -54,7 +54,10 @@ export type FeaturedWork = Pick<
   'slug' | 'brand' | 'title' | 'date' | 'accentColor' | 'heroVideoUrl' | 'portadaUrl' | 'previewUrl'
 >
 
-export type WorkListItem = Pick<Work, 'slug' | 'brand' | 'title' | 'portadaUrl' | 'previewUrl'>
+export type WorkListItem = Pick<
+  Work,
+  'slug' | 'brand' | 'title' | 'date' | 'accentColor' | 'portadaUrl' | 'previewUrl'
+>
 
 export type WorkDetail = Omit<Work, 'featured' | 'order'>
 

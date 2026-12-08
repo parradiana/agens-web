@@ -89,7 +89,11 @@
     "empty": "No se han encontrado trabajos.",
     "filters": {
       "all": "Todos"
-    }
+    },
+    "label": "[trabajos]",
+    "heading": "Todos los _trabajos_",
+    "count": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "viewProject": "Ver proyecto"
   },
   "WorkDetailPage": {
     "section": "Trabajos",

@@ -89,7 +89,11 @@
     "empty": "No works found.",
     "filters": {
       "all": "All"
-    }
+    },
+    "label": "[works]",
+    "heading": "All the _work_",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "viewProject": "View project"
   },
   "WorkDetailPage": {
     "section": "Work",

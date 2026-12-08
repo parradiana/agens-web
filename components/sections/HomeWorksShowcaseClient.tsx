@@ -12,8 +12,8 @@ import type { FeaturedWork } from '@/lib/sanity/types';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
-// Ancho que ocupa el cuadro, para pedir la portada en el tamaño justo
-const POSTER_SIZES = '(max-width: 768px) 100vw, 90vw';
+// Las portadas son banners 10:3 y el cuadro las recorta: se piden más anchas para que no se pixelen
+const POSTER_SIZES = '(max-width: 768px) 260vw, 150vw';
 
 type Direction = 1 | -1;
 

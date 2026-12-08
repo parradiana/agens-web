@@ -77,7 +77,8 @@
       },
       "total": "{count, plural, one {# award} other {# awards}}",
       "ranking": "#{position} in the agency ranking",
-      "highlight": "Featured campaign"
+      "highlight": "Featured campaign",
+      "viewAll": "See all the awards"
     }
   },
   "RotateHint": {
@@ -90,8 +91,7 @@
     "filters": {
       "all": "All"
     },
-    "label": "[works]",
-    "heading": "All the _work_",
+    "heading": "Work",
     "count": "{count, plural, one {# project} other {# projects}}",
     "viewProject": "View project"
   },

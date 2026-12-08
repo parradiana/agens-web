@@ -15,7 +15,11 @@ interface Props {
   featured?: boolean;
 }
 
-/** Tarjeta de un trabajo en el listado: portada redondeada y, debajo, la marca en grande con su color. */
+/**
+ * Tarjeta de un trabajo en el listado: portada redondeada y, debajo, la marca en grande con su color.
+ * Las portadas son banners muy anchos (10:3); como la tarjeta las recorta, se piden más anchas que el cuadro
+ * para que la franja visible no se vea pixelada.
+ */
 export function WorkTile({
   slug,
   brand,
@@ -48,7 +52,7 @@ export function WorkTile({
               src={portadaUrl}
               alt=""
               fill
-              sizes={featured ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
+              sizes={featured ? '(max-width: 768px) 260vw, 150vw' : '(max-width: 768px) 260vw, 105vw'}
               className="object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
             />
           )}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -54,7 +54,7 @@ function easeOut(value: number) {
  * El isotipo como un volumen rojo que gira solo. Se inclina hacia el cursor, una luz lo sigue
  * y, al pasarle por encima, acelera el giro. Con el scroll se viene encima de la cámara.
  */
-function LogoVolume({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+function LogoVolume({ scrollProgress, onReady }: { scrollProgress: MotionValue<number>; onReady: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -182,6 +182,7 @@ function LogoVolume({ scrollProgress }: { scrollProgress: MotionValue<number> })
       };
 
       resize();
+      onReady();
       window.addEventListener('resize', resize);
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       frame = requestAnimationFrame(draw);
@@ -200,9 +201,29 @@ function LogoVolume({ scrollProgress }: { scrollProgress: MotionValue<number> })
       disposed = true;
       cleanup();
     };
-  }, [scrollProgress]);
+  }, [scrollProgress, onReady]);
 
   return <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />;
+}
+
+/** Trazo del isotipo para el SVG plano que se ve mientras carga el volumen 3D. */
+const LOGO_PATH = LOGO_CONTOURS.map(
+  ({ vertices }) => `M${vertices.map(([x, y]) => `${x} ${y}`).join('L')}Z`,
+).join('');
+
+/** El isotipo plano: viene en el HTML, así la apertura nunca arranca vacía. */
+function LogoPlaceholder({ hidden }: { hidden: boolean }) {
+  return (
+    <svg
+      viewBox={`0 0 ${LOGO_WIDTH} ${LOGO_HEIGHT}`}
+      className={`absolute left-1/2 top-1/2 h-[40vh] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 ${
+        hidden ? 'opacity-0' : 'opacity-100'
+      }`}
+      aria-hidden="true"
+    >
+      <path d={LOGO_PATH} fill={RED} fillRule="evenodd" />
+    </svg>
+  );
 }
 
 function ReelVideo() {
@@ -229,6 +250,8 @@ function ReelVideo() {
 export function HomeIntroLetter() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [volumeReady, setVolumeReady] = useState(false);
+  const handleVolumeReady = useCallback(() => setVolumeReady(true), []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -265,7 +288,8 @@ export function HomeIntroLetter() {
         </div>
 
         <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: logoOpacity }}>
-          <LogoVolume scrollProgress={scrollYProgress} />
+          <LogoPlaceholder hidden={volumeReady} />
+          <LogoVolume scrollProgress={scrollYProgress} onReady={handleVolumeReady} />
         </motion.div>
       </div>
     </section>

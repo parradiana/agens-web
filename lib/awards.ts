@@ -36,7 +36,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Diente',
     edition: 'Diente 2026',
     ranking: 3,
-    cover: bucketUrl('philco-re%40alfluencer/portada-premios-philco-re%40alfluencer.webp'),
+    cover: bucketUrl('philco-re%40alfluencer/portada-premios-philco-realfluencer.webp'),
     logo: bucketUrl('logos-clientes/client-philco.png'),
     logoBrand: 'Philco',
     campaigns: [

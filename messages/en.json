@@ -57,6 +57,7 @@
     "nextWork": "Next work",
     "goToWork": "Go to work {number}: {brand}",
     "playReel": "Play reel",
+    "closeReel": "Close video",
     "playVideo": "Play",
     "pauseVideo": "Pause",
     "soundOn": "Sound on",

@@ -49,7 +49,8 @@ export function HomeAwardsCards() {
           return (
             <ScrollReveal
               key={festival.key}
-              className="h-full"
+              // Las tres tarjetas comparten los mismos renglones: líneas y textos quedan a la misma altura
+              className="row-span-5 grid grid-rows-subgrid gap-y-0"
               offsetY={180}
               scaleFrom={0.9}
               rotateFrom={CARD_TILT[index % CARD_TILT.length]}
@@ -57,7 +58,7 @@ export function HomeAwardsCards() {
               offset={['start 1', 'start 0.45']}
             >
               <article
-                className={`group relative flex h-full flex-col rounded-[clamp(18px,2vw,34px)] p-[clamp(12px,1.2vw,22px)] transition-transform duration-500 ease-out hover:-translate-y-3 ${CARD_CLASSES[index % CARD_CLASSES.length]}`}
+                className={`group relative row-span-5 grid grid-rows-subgrid gap-y-0 rounded-[clamp(18px,2vw,34px)] p-[clamp(12px,1.2vw,22px)] transition-transform duration-500 ease-out hover:-translate-y-3 ${CARD_CLASSES[index % CARD_CLASSES.length]}`}
               >
                 <Link
                   href={{ pathname: '/nosotros', hash: 'premios' }}
@@ -91,14 +92,12 @@ export function HomeAwardsCards() {
                 <p className="mt-[1.4vh] font-sans text-[clamp(13px,1.15vw,20px)] font-bold uppercase leading-[1.1] tracking-[-0.02em]">
                   {t('total', { count: countMedals(totals) })} · {summarize(totals)}
                 </p>
-                {festival.ranking && (
-                  <p className="mt-1 font-sans text-[12px] uppercase opacity-70">
-                    {t('ranking', { position: festival.ranking })}
-                  </p>
-                )}
+                <p className="mt-1 font-sans text-[12px] uppercase opacity-70">
+                  {festival.ranking ? t('ranking', { position: festival.ranking }) : ''}
+                </p>
 
-                <div className="mt-auto flex items-end justify-between gap-4 border-t border-current/30 pt-[1.6vh]">
-                  <div>
+                <div className="mt-[1.6vh] flex items-end justify-between gap-4 border-t border-current/30 pt-[1.6vh]">
+                  <div className="self-start">
                     <p className="mt-[1.6vh] font-sans text-[11px] uppercase opacity-70">{t('highlight')}</p>
                     <p className="mt-1 font-sans text-[clamp(15px,1.25vw,22px)]">
                       {lead.name} <span className="opacity-70">· {lead.brand}</span>

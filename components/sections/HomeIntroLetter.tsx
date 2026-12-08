@@ -165,7 +165,7 @@ function LogoCanvas({ scrollProgress }: { scrollProgress: MotionValue<number> })
       const intro = 1 - easeInOut(Math.min((now - startedAt) / INTRO_DURATION, 1));
       const scrollChaos = Math.min(Math.max((scroll - 0.03) / 0.4, 0), 1);
       const pointerStrength = Math.max(1 - (now - pointer.movedAt) / 900, 0);
-      const pointerRadius = Math.min(width, height) * 0.26;
+      const pointerRadius = Math.min(width, height) * 0.2;
 
       let order = 1;
 
@@ -174,7 +174,7 @@ function LogoCanvas({ scrollProgress }: { scrollProgress: MotionValue<number> })
         const homeY = top + point.homeY * logoHeight;
 
         const distance = Math.hypot(homeX - pointer.x, homeY - pointer.y);
-        const pointerChaos = pointer.x < 0 ? 0 : Math.max(1 - distance / pointerRadius, 0) * pointerStrength * 0.85;
+        const pointerChaos = pointer.x < 0 ? 0 : Math.max(1 - distance / pointerRadius, 0) * pointerStrength * 0.5;
         const target = Math.max(intro, scrollChaos, pointerChaos);
 
         point.chaos += (target - point.chaos) * 0.07;

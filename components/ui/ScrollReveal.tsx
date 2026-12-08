@@ -8,6 +8,8 @@ type ScrollOffset = NonNullable<Parameters<typeof useScroll>[0]>['offset'];
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
+  /** Para enlaces con ancla */
+  id?: string;
   /** Desplazamiento vertical inicial, en px */
   offsetY?: number;
   /** Escala inicial */
@@ -30,6 +32,7 @@ const SPRING = { stiffness: 110, damping: 24, mass: 0.35 };
 export function ScrollReveal({
   children,
   className,
+  id,
   offsetY = 90,
   scaleFrom = 1,
   rotateFrom = 0,
@@ -56,7 +59,7 @@ export function ScrollReveal({
   }
 
   return (
-    <motion.div ref={ref} className={className} style={{ y, opacity, scale, rotate }}>
+    <motion.div ref={ref} id={id} className={className} style={{ y, opacity, scale, rotate }}>
       {children}
     </motion.div>
   );

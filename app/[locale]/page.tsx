@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Hero } from '@/components/Hero';
+import { HomeIntroTunnel } from '@/components/sections/HomeIntroTunnel';
 import { HomeSelectedWorks } from '@/components/sections/HomeSelectedWorks';
 import { SectionClients } from '@/components/sections/SectionClients';
 import { DarkTheme } from '@/components/ui/DarkTheme';
@@ -24,7 +24,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <DarkTheme />
-      <Hero />
+      <HomeIntroTunnel />
       {/* Secciones del diseño anterior: conservan su fondo claro hasta que cada una se reemplace */}
       <div className="bg-off-white text-black">
         <HomeSelectedWorks locale={locale} />

@@ -62,8 +62,6 @@
     "soundOn": "Sound on",
     "soundOff": "Mute",
     "viewProject": "View project",
-    "rotateHint": "Rotate your phone to see it in full",
-    "rotateSkip": "Watch anyway",
     "manifestoLabel": "//who we are",
     "manifesto": "To create *ideas* _that_ *transcend* formats _and_ stand _the_ test _of_ *time*",
     "awards": {
@@ -96,6 +94,10 @@
         }
       }
     }
+  },
+  "RotateHint": {
+    "label": "Rotate your phone to see it in full",
+    "skip": "Watch anyway"
   },
   "WorksPage": {
     "viewMore": "View more",

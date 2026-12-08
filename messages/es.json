@@ -62,8 +62,6 @@
     "soundOn": "Activar sonido",
     "soundOff": "Silenciar",
     "viewProject": "Ver proyecto",
-    "rotateHint": "Girá tu celular para verlo completo",
-    "rotateSkip": "Ver igual",
     "manifestoLabel": "//quiénes somos",
     "manifesto": "Generar *ideas* _que_ *trascienden* formatos _y_ _el_ paso _del_ *tiempo*",
     "awards": {
@@ -96,6 +94,10 @@
         }
       }
     }
+  },
+  "RotateHint": {
+    "label": "Girá tu celular para verlo completo",
+    "skip": "Ver igual"
   },
   "WorksPage": {
     "viewMore": "Ver más",

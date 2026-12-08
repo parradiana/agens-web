@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ImageWithSkeleton } from '@/components/ui/ImageWithSkeleton';
 import { PageLoading } from '@/components/ui/PageLoading';
+import { RotateHint } from '@/components/ui/RotateHint';
+import { usePortraitPhone } from '@/lib/use-portrait-phone';
 
 interface WorkDetailHeroProps {
   heroVideoUrl?: string;
@@ -16,10 +18,16 @@ export function WorkDetailHero({
   alt,
 }: WorkDetailHeroProps) {
   const [isLoading, setIsLoading] = useState(!!heroVideoUrl);
+  const [rotateDismissed, setRotateDismissed] = useState(false);
+  const isPortrait = usePortraitPhone();
+  // Recién aparece cuando el video ya cargó, así la animación no corre tapada por la pantalla de carga
+  const showRotate = !!heroVideoUrl && !isLoading && isPortrait && !rotateDismissed;
 
   return (
     <section id="hero" className="relative -mt-[129px] h-[75vh] w-full overflow-hidden md:h-[90vh] lg:h-[110vh]">
       {isLoading && <PageLoading />}
+
+      {showRotate && <RotateHint onDone={() => setRotateDismissed(true)} onSkip={() => setRotateDismissed(true)} />}
 
       {heroVideoUrl ? (
         <video

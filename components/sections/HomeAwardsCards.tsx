@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
 import { FESTIVALS, countMedals, festivalTotals } from '@/lib/awards';
 
@@ -22,13 +23,21 @@ export function HomeAwardsCards() {
 
   return (
     <section id="premios" className="bg-black px-4 pb-[10vh] pt-[14vh] text-off-white md:px-[50px]">
-      <div className="mb-[6vh]">
-        <p className="mb-[2vh] font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
-          {t('label')}
-        </p>
-        <h2 className="font-sans text-[clamp(30px,3.6vw,66px)] font-bold uppercase leading-[0.9] tracking-[-0.05em]">
-          {t('heading')}
-        </h2>
+      <div className="mb-[6vh] flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="mb-[2vh] font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
+            {t('label')}
+          </p>
+          <h2 className="font-sans text-[clamp(30px,3.6vw,66px)] font-bold uppercase leading-[0.9] tracking-[-0.05em]">
+            {t('heading')}
+          </h2>
+        </div>
+        <Link
+          href={{ pathname: '/nosotros', hash: 'premios' }}
+          className="border-b border-current pb-1 font-sans text-[clamp(13px,1.2vw,18px)] uppercase transition-colors duration-300 hover:text-red"
+        >
+          {t('viewAll')} →
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-[clamp(14px,1.6vw,28px)] md:grid-cols-3">
@@ -51,7 +60,7 @@ export function HomeAwardsCards() {
                     src={festival.cover}
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 210vw, 70vw"
                     className="object-cover opacity-90 transition duration-700 ease-out group-hover:scale-[1.05]"
                   />
                 )}

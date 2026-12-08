@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { HomeContactCta } from './HomeContactCta';
+import { HomeFooterWordmark } from './HomeFooterWordmark';
 
 const LINK_CLASSES = 'border-t border-off-white/60 pt-[5px] transition-colors duration-300 hover:text-red';
 
@@ -49,27 +50,7 @@ export async function HomeFooter() {
         </nav>
       </ScrollReveal>
 
-      {/* La marca sube desde abajo hasta apoyarse en el borde: el recorrido termina con el final de la página */}
-      <ScrollReveal offsetY={160} offset={['start 1', 'end 1']}>
-        <svg
-          className="-mx-4 -mb-[1.2vw] mt-[6vh] block w-[calc(100%+32px)] max-w-none md:-mx-[50px] md:w-[calc(100%+100px)]"
-          viewBox="0 0 742 84"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label="AgensAgency"
-        >
-          <text
-            x="0"
-            y="78"
-            textLength="742"
-            lengthAdjust="spacingAndGlyphs"
-            className="fill-red font-sans text-[100px] tracking-[-5px]"
-          >
-            <tspan fontWeight="700">AGENS</tspan>
-            <tspan fontWeight="200">AGENCY</tspan>
-          </text>
-        </svg>
-      </ScrollReveal>
+      <HomeFooterWordmark />
     </footer>
   );
 }

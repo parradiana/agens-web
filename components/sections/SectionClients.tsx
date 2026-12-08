@@ -28,7 +28,7 @@ export function SectionClients() {
       </ScrollReveal>
 
       <ScrollReveal className="mt-[11vh]" offsetY={70} scaleFrom={0.94}>
-        <Marquee speed={55} direction="left" pauseOnHover gradient={false} autoFill>
+        <Marquee speed={55} direction="left" gradient={false} autoFill>
           {CLIENT_LOGOS.map((logo) => (
             <div key={logo.name} className="mx-[clamp(24px,3.8vw,68px)] flex shrink-0 items-center">
               <Image
@@ -36,7 +36,8 @@ export function SectionClients() {
                 alt={logo.name}
                 width={640}
                 height={200}
-                className="h-[clamp(40px,5vw,82px)] w-auto object-contain opacity-90 brightness-0 invert transition duration-300 hover:scale-110 hover:opacity-100"
+                loading="eager"
+                className="h-[clamp(40px,5vw,82px)] w-auto object-contain opacity-90 brightness-0 invert"
               />
             </div>
           ))}

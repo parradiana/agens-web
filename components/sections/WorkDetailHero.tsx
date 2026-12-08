@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ImageWithSkeleton } from '@/components/ui/ImageWithSkeleton';
-import { RotateHint } from '@/components/ui/RotateHint';
-import { usePortraitPhone } from '@/lib/use-portrait-phone';
 
 interface WorkDetailHeroProps {
   heroVideoUrl?: string;
@@ -11,59 +10,105 @@ interface WorkDetailHeroProps {
   alt: string;
 }
 
+const CONTROL_CLASSES =
+  'cursor-pointer rounded-full px-[14px] py-[7px] font-sans text-[12px] font-medium tracking-[-0.01em] transition duration-300 hover:scale-105 md:px-[18px] md:py-[9px] md:text-[13px]';
+
 /**
- * Apertura del trabajo. La portada se ve enseguida y el video aparece encima cuando ya puede reproducirse:
- * la página nunca queda tapada esperando un video pesado.
+ * Apertura del trabajo. El cuadro tiene la proporción del video (16:9) para que se vea entero, sin recortes.
+ * La portada se ve enseguida y el video aparece encima cuando ya puede reproducirse;
+ * arranca en silencio y se puede pausar o activar el sonido. Como entra entero también en vertical,
+ * no hace falta pedir que giren el teléfono.
  */
 export function WorkDetailHero({ heroVideoUrl, portadaUrl, alt }: WorkDetailHeroProps) {
+  const t = useTranslations('HomePage');
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
-  const [rotateDismissed, setRotateDismissed] = useState(false);
-  const isPortrait = usePortraitPhone();
-  const showRotate = !!heroVideoUrl && videoReady && isPortrait && !rotateDismissed;
+  const [muted, setMuted] = useState(true);
+  const [paused, setPaused] = useState(false);
+
+  function togglePlay() {
+    const video = videoRef.current;
+    if (!video) {
+      return;
+    }
+    if (video.paused) {
+      video.play().catch(() => {});
+      setPaused(false);
+    } else {
+      video.pause();
+      setPaused(true);
+    }
+  }
+
+  function toggleSound() {
+    const video = videoRef.current;
+    if (!video) {
+      return;
+    }
+    const next = !muted;
+    video.muted = next;
+    setMuted(next);
+    if (!next && video.paused) {
+      video.play().catch(() => {});
+      setPaused(false);
+    }
+  }
 
   return (
-    <section id="hero" className="relative -mt-[129px] h-[78vh] w-full bg-black md:h-screen">
-      {showRotate && <RotateHint onDone={() => setRotateDismissed(true)} onSkip={() => setRotateDismissed(true)} />}
+    <section id="hero" className="relative -mt-[129px] w-full bg-black px-4 pb-4 pt-[76px] md:px-[50px] md:pb-[30px] md:pt-[100px]">
+      <div className="relative mx-auto aspect-video w-full max-w-[calc((100svh-130px)*16/9)] overflow-hidden rounded-[clamp(14px,1.6vw,28px)] bg-[#0d0d0d]">
+        {portadaUrl && (
+          <ImageWithSkeleton
+            src={portadaUrl}
+            alt={alt}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover"
+            sizes="100vw"
+            wrapperClassName="absolute inset-0"
+          />
+        )}
 
-      <div className="letter-reel-frame">
-        <div className="letter-reel relative bg-[#0d0d0d]">
-          {portadaUrl && (
-            <ImageWithSkeleton
-              src={portadaUrl}
-              alt={alt}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover"
-              sizes="100vw"
-              wrapperClassName="absolute inset-0"
-            />
-          )}
-
-          {heroVideoUrl && (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                videoReady ? 'opacity-100' : 'opacity-0'
-              }`}
-              onPlaying={() => {
+        {heroVideoUrl && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted={muted}
+            loop
+            playsInline
+            preload="metadata"
+            className={`absolute inset-0 h-full w-full bg-black object-contain transition-opacity duration-700 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+            onPlaying={() => {
+              setVideoReady(true);
+            }}
+            // Si empezó antes de que React conectara los eventos, el avance del video lo delata
+            onTimeUpdate={() => {
+              if (!videoReady) {
                 setVideoReady(true);
-              }}
-              // Si empezó antes de que React conectara los eventos, el avance del video lo delata
-              onTimeUpdate={() => {
-                if (!videoReady) {
-                  setVideoReady(true);
-                }
-              }}
+              }
+            }}
+          >
+            <source src={heroVideoUrl} type="video/mp4" />
+          </video>
+        )}
+
+        {heroVideoUrl && videoReady && (
+          <div className="absolute right-3 top-3 z-[4] flex gap-2 md:right-[18px] md:top-[18px]">
+            <button
+              type="button"
+              onClick={togglePlay}
+              className={`${CONTROL_CLASSES} border-[1.5px] border-off-white/80 bg-black/45 text-off-white backdrop-blur-[6px]`}
             >
-              <source src={heroVideoUrl} type="video/mp4" />
-            </video>
-          )}
-        </div>
+              {paused ? t('playVideo') : t('pauseVideo')}
+            </button>
+            <button type="button" onClick={toggleSound} className={`${CONTROL_CLASSES} bg-off-white text-black hover:bg-red`}>
+              {muted ? t('soundOn') : t('soundOff')}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

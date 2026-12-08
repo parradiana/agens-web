@@ -206,23 +206,15 @@ function LogoVolume({ scrollProgress, onReady }: { scrollProgress: MotionValue<n
   return <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />;
 }
 
-/** Trazo del isotipo para el SVG plano que se ve mientras carga el volumen 3D. */
-const LOGO_PATH = LOGO_CONTOURS.map(
-  ({ vertices }) => `M${vertices.map(([x, y]) => `${x} ${y}`).join('L')}Z`,
-).join('');
-
-/** El isotipo plano: viene en el HTML, así la apertura nunca arranca vacía. */
-function LogoPlaceholder({ hidden }: { hidden: boolean }) {
+/** Cargador chico mientras se arma el volumen 3D: un aro que gira y se va cuando aparece la "A". */
+function LogoLoader({ hidden }: { hidden: boolean }) {
   return (
-    <svg
-      viewBox={`0 0 ${LOGO_WIDTH} ${LOGO_HEIGHT}`}
-      className={`absolute left-1/2 top-1/2 h-[40vh] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 ${
+    <span
+      className={`absolute left-1/2 top-1/2 -ml-[15px] -mt-[15px] block h-[30px] w-[30px] animate-spin rounded-full border-2 border-off-white/15 border-t-red transition-opacity duration-300 ${
         hidden ? 'opacity-0' : 'opacity-100'
       }`}
       aria-hidden="true"
-    >
-      <path d={LOGO_PATH} fill={RED} fillRule="evenodd" />
-    </svg>
+    />
   );
 }
 
@@ -288,7 +280,7 @@ export function HomeIntroLetter() {
         </div>
 
         <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: logoOpacity }}>
-          <LogoPlaceholder hidden={volumeReady} />
+          <LogoLoader hidden={volumeReady} />
           <LogoVolume scrollProgress={scrollYProgress} onReady={handleVolumeReady} />
         </motion.div>
       </div>

@@ -17,9 +17,6 @@ export function bucketUrl(path: string): string {
 
 export const HERO_REEL_VIDEO = bucketUrl('hero-reel-home.mp4');
 export const HERO_REEL_POSTER = '/hero-poster.webp';
-/** Reel de prueba armado con planos de los trabajos premiados y más nuevos */
-export const HERO_REEL_WORKS_VIDEO = '/hero-reel-works.mp4';
-export const HERO_REEL_WORKS_POSTER = '/hero-poster-works.jpg';
 
 export const ABOUT_GIF = bucketUrl('gif-nosotros.gif');
 

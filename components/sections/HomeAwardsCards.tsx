@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { AwardIcon } from '@/components/ui/AwardIcon';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
 import { FESTIVALS, countMedals, festivalTotals } from '@/lib/awards';
@@ -83,7 +84,7 @@ export function HomeAwardsCards() {
                   />
                 </div>
 
-                <h3 className="mt-[clamp(14px,1.4vw,24px)] origin-left font-sans transition-transform duration-500 ease-out group-hover:scale-[1.04] text-[clamp(56px,7.4vw,140px)] font-bold uppercase leading-[0.8] tracking-[-0.06em]">
+                <h3 className="mt-[clamp(14px,1.4vw,24px)] origin-left font-sans text-[clamp(56px,7.4vw,140px)] font-bold uppercase leading-[0.8] tracking-[-0.06em] transition-transform duration-500 ease-out group-hover:scale-[1.04]">
                   {festival.name}
                 </h3>
                 <p className="mt-[1.4vh] font-sans text-[clamp(13px,1.15vw,20px)] font-bold uppercase leading-[1.1] tracking-[-0.02em]">
@@ -95,12 +96,20 @@ export function HomeAwardsCards() {
                   </p>
                 )}
 
-                <div className="mt-auto border-t border-current/30 pt-[1.6vh]">
-                  <p className="mt-[1.6vh] font-sans text-[11px] uppercase opacity-70">{t('highlight')}</p>
-                  <p className="mt-1 font-sans text-[clamp(15px,1.25vw,22px)]">
-                    {lead.name} <span className="opacity-70">· {lead.brand}</span>
-                  </p>
-                  <MedalTally medals={lead.medals} className="mt-[1.2vh]" />
+                <div className="mt-auto flex items-end justify-between gap-4 border-t border-current/30 pt-[1.6vh]">
+                  <div>
+                    <p className="mt-[1.6vh] font-sans text-[11px] uppercase opacity-70">{t('highlight')}</p>
+                    <p className="mt-1 font-sans text-[clamp(15px,1.25vw,22px)]">
+                      {lead.name} <span className="opacity-70">· {lead.brand}</span>
+                    </p>
+                    <MedalTally medals={lead.medals} className="mt-[1.2vh]" />
+                  </div>
+                  {festival.icon && (
+                    <AwardIcon
+                      src={festival.icon}
+                      className="h-[clamp(64px,6.6vw,124px)] w-[clamp(60px,6.2vw,116px)] shrink-0 origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110"
+                    />
+                  )}
                 </div>
               </article>
             </ScrollReveal>

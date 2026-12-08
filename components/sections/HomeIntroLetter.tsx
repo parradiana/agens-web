@@ -9,7 +9,7 @@ import {
   type MotionStyle,
   type MotionValue,
 } from 'framer-motion';
-import { HERO_REEL_WORKS_VIDEO, HERO_REEL_WORKS_POSTER } from '@/lib/assets';
+import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 
 /** Contornos del isotipo "A" de Agens (viewBox 1579.5 × 1608.25): borde exterior y triángulo interior. */
 const LOGO_WIDTH = 1579.5;
@@ -214,10 +214,10 @@ function ReelVideo() {
       loop
       playsInline
       preload="auto"
-      poster={HERO_REEL_WORKS_POSTER}
+      poster={HERO_REEL_POSTER}
       aria-hidden="true"
     >
-      <source src={HERO_REEL_WORKS_VIDEO} type="video/mp4" />
+      <source src={HERO_REEL_VIDEO} type="video/mp4" />
     </video>
   );
 }

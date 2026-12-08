@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg role="img" aria-label="premio effie" style="color:#FBFBFB" xmlns="http://www.w3.org/2000/svg" viewBox="345.0 509.2 370.2 327.2">
+<defs>
+<clipPath id="premio_effie-clip-0">
+<path fill="none" clip-rule="nonzero" d="M 340 504 L 740 504 L 740 846 L 340 846 Z M 340 504 " />
+</clipPath>
+<clipPath id="premio_effie-clip-1">
+<path fill="none" clip-rule="nonzero" d="M 0 0 L 400 0 L 400 342 L 0 342 Z M 0 0 " />
+</clipPath>
+<clipPath id="premio_effie-clip-2">
+</clipPath>
+<g id="premio_effie-source-8" clip-path="url(#premio_effie-clip-2)">
+<g clip-path="url(#premio_effie-clip-1)">
+</g>
+</g>
+<clipPath id="premio_effie-clip-3">
+<path fill="none" clip-rule="nonzero" d="M 0 0 L 400 0 L 400 342 L 0 342 Z M 0 0 " />
+</clipPath>
+<clipPath id="premio_effie-clip-4">
+</clipPath>
+<g id="premio_effie-source-11" clip-path="url(#premio_effie-clip-4)">
+<g clip-path="url(#premio_effie-clip-3)">
+</g>
+</g>
+<clipPath id="premio_effie-clip-5">
+<path fill="none" clip-rule="nonzero" d="M 340 678 L 424 678 L 424 786 L 340 786 Z M 340 678 " />
+</clipPath>
+<clipPath id="premio_effie-clip-6">
+<path fill="none" clip-rule="nonzero" d="M 340 504 L 684 504 L 684 846 L 340 846 Z M 340 504 " />
+</clipPath>
+</defs>
+<g clip-path="url(#premio_effie-clip-0)">
+</g>
+<g clip-path="url(#premio_effie-clip-5)">
+
+</g>
+<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M 655.117188 523.742188 L 567.515625 833.570312 L 347.757812 758.84375 L 389.332031 622.234375 L 439.179688 632.964844 L 428.605469 666.464844 L 439.890625 670.699219 L 449.128906 640.957031 L 449.308594 640.367188 L 479.207031 544.097656 L 536.328125 551.738281 L 505.859375 649.8125 L 519.429688 655.371094 L 547.089844 563.554688 L 562.570312 512.152344 Z M 655.117188 523.742188 " />
+<g clip-path="url(#premio_effie-clip-6)">
+<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M -0.0005125 0.0000125 L -87.602075 -309.828113 L -307.359888 -235.10155 L -265.785669 -98.492175 L -215.938013 -109.222644 L -226.512231 -142.722644 L -215.227075 -146.957019 L -205.988794 -117.214831 L -205.809106 -116.624988 L -175.910669 -20.355456 L -118.789575 -27.996081 L -149.258325 -126.0703 L -135.688013 -131.628894 L -108.027856 -39.812488 L -92.547388 11.589856 Z M -0.0005125 0.0000125 " transform="matrix(1, 0, 0, -1, 655.1177, 523.7422)" />
+</g>
+<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M -0.00120625 -0.0012875 L -9.880112 7.385431 Z M -0.00120625 -0.0012875 " transform="matrix(1, 0, 0, -1, 449.3098, 640.3659)" />
+<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M -0.0009625 -0.0007875 L -10.657213 11.850775 " transform="matrix(1, 0, 0, -1, 547.0869, 563.5539)" />
+<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M -0.0014375 0.0001625 L 9.729031 -14.69515 L -114.153781 -77.984213 L -26.548312 231.843912 L 30.623563 118.664225 L 1.006375 10.164225 C -0.524875 6.109537 -1.298312 2.480631 -0.0014375 0.0001625 Z M -0.0014375 0.0001625 " transform="matrix(1, 0, 0, -1, 681.6655, 755.5861)" />
+</svg>

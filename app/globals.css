@@ -203,6 +203,16 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   }
 }
 
+/* ─── Premios: trofeo en línea usado como máscara ─────────── */
+.award-icon {
+  mask-size:             contain;
+  mask-repeat:           no-repeat;
+  mask-position:         center;
+  -webkit-mask-size:     contain;
+  -webkit-mask-repeat:   no-repeat;
+  -webkit-mask-position: center;
+}
+
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {
   -ms-overflow-style: none;

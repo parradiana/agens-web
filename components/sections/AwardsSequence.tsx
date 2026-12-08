@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { AwardIcon } from '@/components/ui/AwardIcon';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
 import { FESTIVALS, MEDAL_ORDER, countMedals, festivalTotals, type Festival } from '@/lib/awards';
 
@@ -39,6 +40,7 @@ function FestivalSummary({ festival }: { festival: Festival }) {
 
   return (
     <>
+      {festival.icon && <AwardIcon src={festival.icon} className="mb-[2.4vh] h-[clamp(72px,13vh,150px)] w-[clamp(72px,13vh,150px)]" />}
       <p className="border-b border-off-white/25 pb-3 font-sans text-[12px] uppercase text-off-white/55">
         {festival.edition}
       </p>

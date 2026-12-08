@@ -23,6 +23,8 @@ export interface Festival {
   cover?: string;
   logo: string;
   logoBrand: string;
+  /** Trofeo del festival dibujado en línea, si lo tenemos */
+  icon?: string;
   campaigns: AwardedCampaign[];
 }
 
@@ -30,6 +32,7 @@ export interface Festival {
 export const FESTIVALS: Festival[] = [
   {
     key: 'diente',
+    icon: '/awards/premio-diente.svg',
     name: 'Diente',
     edition: 'Diente 2026',
     ranking: 3,
@@ -47,6 +50,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     key: 'effie',
+    icon: '/awards/premio-effie.svg',
     name: 'Effie',
     edition: 'Effie Argentina 2026',
     cover: bucketUrl('philco-heladera/portada-philco-heladera.webp'),

@@ -40,23 +40,23 @@ header[data-hero="true"] button[class*="border-black"]:not([data-mobile-menu] *)
 }
 
 /* ─── Tema oscuro (rediseño): lo activa <DarkTheme /> por página ─── */
-body[data-theme="dark"] {
+body:is([data-theme="dark"], :has([data-dark-page])) {
   background-color: var(--color-black);
   color:            var(--color-off-white);
 }
 
-body[data-theme="dark"] ::selection {
+body:is([data-theme="dark"], :has([data-dark-page])) ::selection {
   background-color: var(--color-off-white);
   color:            var(--color-black);
 }
 
 /* Header transparente que difumina lo que pasa por debajo */
-body[data-theme="dark"] header.fixed {
+body:is([data-theme="dark"], :has([data-dark-page])) header.fixed {
   background-color: transparent;
   color:            var(--color-white);
 }
 
-body[data-theme="dark"] header.fixed::before {
+body:is([data-theme="dark"], :has([data-dark-page])) header.fixed::before {
   content:        '';
   position:       absolute;
   inset:          0 0 -10px 0;
@@ -70,28 +70,28 @@ body[data-theme="dark"] header.fixed::before {
 
 /* Header más bajo y con marca y menú más chicos en las páginas con tema oscuro */
 @media (min-width: 768px) {
-  body[data-theme="dark"] header.fixed > div {
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div {
     padding-top:    36px;
     padding-bottom: 26px;
   }
 
-  body[data-theme="dark"] header.fixed > div > a svg {
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div > a svg {
     height: 30px;
   }
 
-  body[data-theme="dark"] header.fixed nav a,
-  body[data-theme="dark"] header.fixed nav button,
-  body[data-theme="dark"] header.fixed > div > div > div button {
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed nav a,
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed nav button,
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div > div > div button {
     font-size: 17px;
   }
 }
 
-body[data-theme="dark"] header button[class*="border-black"]:not([data-mobile-menu] *) {
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="border-black"]:not([data-mobile-menu] *) {
   border-color: var(--color-white);
   color:        var(--color-white);
 }
 
-body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] *) {
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="bg-black"]:not([data-mobile-menu] *) {
   background-color: var(--color-white);
   color:            var(--color-black);
 }
@@ -231,6 +231,6 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 }
 
 /* ─── Footer: la home (tema oscuro) trae su propio cierre ─── */
-body[data-theme="dark"] .footer-clip {
+body:is([data-theme="dark"], :has([data-dark-page])) .footer-clip {
   display: none;
 }

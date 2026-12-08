@@ -16,5 +16,6 @@ export function DarkTheme() {
     };
   }, []);
 
-  return null;
+  // La marca viene en el HTML: el CSS aplica el tema oscuro antes de que cargue el JavaScript
+  return <span hidden data-dark-page />;
 }

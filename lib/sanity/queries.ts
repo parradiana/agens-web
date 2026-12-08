@@ -52,7 +52,7 @@ export const WORK_DETAIL_QUERY = groq`
 
 // Para el footer/nav del detalle: otros trabajos (excluyendo el actual)
 export const OTHER_WORKS_QUERY = groq`
-  *[_type == "work" && slug.current != $slug] | order(_createdAt desc) {
+  *[_type == "work" && slug.current != $slug] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,

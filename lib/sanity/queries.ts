@@ -20,6 +20,8 @@ export const ALL_WORKS_QUERY = groq`
     "slug": slug.current,
     brand,
     title,
+    date,
+    accentColor,
     portadaUrl,
     previewUrl
   }

@@ -143,60 +143,37 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 .tunnel-wall {
   position:            absolute;
   overflow:            hidden;
+  padding:             2.5vh 2.5vw;
   background-color:    var(--color-black);
-  color:               var(--color-off-white);
-  font-weight:         700;
-  letter-spacing:      -0.05em;
-  line-height:         0.8;
-  white-space:         nowrap;
   backface-visibility: hidden;
+}
+
+.tunnel-word {
+  fill:           var(--color-red);
+  font-family:    var(--font-sans);
+  font-size:      100px;
+  font-weight:    900;
+  letter-spacing: -4px;
 }
 
 .tunnel-wall-top,
 .tunnel-wall-bottom {
-  left:      0;
-  width:     100vw;
-  height:    var(--tunnel-depth);
-  font-size: 30vw;
+  left:   0;
+  width:  100vw;
+  height: var(--tunnel-depth);
 }
 
 .tunnel-wall-left,
 .tunnel-wall-right {
-  top:       0;
-  width:     var(--tunnel-depth);
-  height:    100vh;
-  font-size: 37vh;
+  top:    0;
+  width:  var(--tunnel-depth);
+  height: 100vh;
 }
 
 .tunnel-wall-top    { top: 0;    transform-origin: top center;    transform: rotateX(-90deg); }
 .tunnel-wall-bottom { bottom: 0; transform-origin: bottom center; transform: rotateX(90deg); }
 .tunnel-wall-left   { left: 0;   transform-origin: left center;   transform: rotateY(90deg); }
 .tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
-
-.tunnel-row {
-  display: block;
-  width:   max-content;
-}
-
-/* Por defecto AGENCY va en rojo; las variantes en evaluación (?hero=white|red|glow) lo cambian */
-.tunnel-agency {
-  color: var(--color-red);
-}
-
-.tunnel-stage[data-variant="white"] .tunnel-agency,
-.tunnel-stage[data-variant="glow"] .tunnel-agency {
-  color: inherit;
-}
-
-.tunnel-stage[data-variant="red"] .tunnel-wall {
-  color: var(--color-red);
-}
-
-/* Resplandor rojo que sale del fondo del túnel, como el de "Trabajos seleccionados" */
-.tunnel-stage[data-variant="glow"] .tunnel-wall-top    { background-image: linear-gradient(to top,    rgb(212 23 10 / 0.42), transparent 80%); }
-.tunnel-stage[data-variant="glow"] .tunnel-wall-bottom { background-image: linear-gradient(to bottom, rgb(212 23 10 / 0.42), transparent 80%); }
-.tunnel-stage[data-variant="glow"] .tunnel-wall-left   { background-image: linear-gradient(to left,   rgb(212 23 10 / 0.42), transparent 80%); }
-.tunnel-stage[data-variant="glow"] .tunnel-wall-right  { background-image: linear-gradient(to right,  rgb(212 23 10 / 0.42), transparent 80%); }
 
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {

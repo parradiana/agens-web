@@ -4,23 +4,9 @@ import { useRef, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
-import { useQueryVariant } from '@/lib/use-query-variant';
 
-const WORDMARK_REPEATS = 8;
-
-/**
- * Variantes del túnel en evaluación; se eligen con `?hero=` en la dirección.
- * - duo (por defecto): AGENS en blanco y AGENCY en rojo
- * - white: todo en blanco
- * - red: todo en rojo
- * - glow: todo en blanco con el resplandor rojo de "Trabajos seleccionados"
- * Cuando se elija una, se borran las demás y este selector.
- */
-const VARIANTS = ['duo', 'white', 'red', 'glow'] as const;
-
-/** Cada pared lleva tres filas quietas, corridas entre sí para que la marca no quede alineada. */
+/** Cada pared lleva la palabra AGENS, quieta y estirada hasta ocupar la pared entera. */
 const WALLS = ['top', 'bottom', 'left', 'right'] as const;
-const ROW_OFFSETS = ['-4%', '-22%', '-13%'] as const;
 
 function ReelVideo() {
   return (
@@ -40,12 +26,11 @@ function ReelVideo() {
 }
 
 /**
- * Apertura de la home: un túnel de tipografía "AGENSAGENCY" que el scroll atraviesa
+ * Apertura de la home: un túnel con la palabra AGENS en cada pared, que el scroll atraviesa
  * hasta que el reel, al fondo, queda en un marco redondeado debajo del header.
  */
 export function HomeIntroTunnel() {
   const t = useTranslations('Hero');
-  const variant = useQueryVariant('hero', VARIANTS, 'duo');
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -75,7 +60,7 @@ export function HomeIntroTunnel() {
 
   return (
     <section ref={sectionRef} id="hero" className="relative -mt-[129px] h-[280vh] w-full" aria-label="Hero">
-      <div className="tunnel-stage sticky top-0 h-screen overflow-hidden bg-black" data-variant={variant}>
+      <div className="tunnel-stage sticky top-0 h-screen overflow-hidden bg-black">
         <motion.div className="tunnel-room" style={{ '--tunnel-progress': progress, '--tunnel-frame': frame } as CSSProperties}>
           <div className="tunnel-end">
             <ReelVideo />
@@ -83,17 +68,11 @@ export function HomeIntroTunnel() {
 
           {WALLS.map((side) => (
             <div key={side} className={`tunnel-wall tunnel-wall-${side}`} aria-hidden="true">
-              <div className="absolute inset-0 flex flex-col justify-around">
-                {ROW_OFFSETS.map((offset) => (
-                  <span key={offset} className="tunnel-row" style={{ transform: `translateX(${offset})` }}>
-                    {Array.from({ length: WORDMARK_REPEATS }, (_, index) => (
-                      <span key={index} className="mr-[0.22em]">
-                        AGENS<span className="tunnel-agency font-extralight">AGENCY</span>
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </div>
+              <svg className="block h-full w-full" viewBox="0 0 318 74" preserveAspectRatio="none">
+                <text x="0" y="73" textLength="318" lengthAdjust="spacingAndGlyphs" className="tunnel-word">
+                  AGENS
+                </text>
+              </svg>
             </div>
           ))}
         </motion.div>

@@ -6,6 +6,9 @@ export const FEATURED_WORKS_QUERY = groq`
     "slug": slug.current,
     brand,
     title,
+    date,
+    accentColor,
+    heroVideoUrl,
     portadaUrl,
     previewUrl
   }

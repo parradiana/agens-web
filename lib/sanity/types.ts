@@ -35,6 +35,7 @@ export interface Work {
   date?: string
   featured?: boolean
   order?: number
+  accentColor?: string
   heroVideoUrl?: string
   portadaUrl?: string
   previewUrl?: string
@@ -48,7 +49,10 @@ export interface Work {
 
 /* ── Query projection types ────────────────────────────────── */
 
-export type FeaturedWork = Pick<Work, 'slug' | 'brand' | 'title' | 'portadaUrl' | 'previewUrl'>
+export type FeaturedWork = Pick<
+  Work,
+  'slug' | 'brand' | 'title' | 'date' | 'accentColor' | 'heroVideoUrl' | 'portadaUrl' | 'previewUrl'
+>
 
 export type WorkListItem = Pick<Work, 'slug' | 'brand' | 'title' | 'portadaUrl' | 'previewUrl'>
 

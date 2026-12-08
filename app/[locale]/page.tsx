@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Hero } from '@/components/Hero';
 import { HomeSelectedWorks } from '@/components/sections/HomeSelectedWorks';
 import { SectionClients } from '@/components/sections/SectionClients';
+import { DarkTheme } from '@/components/ui/DarkTheme';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,9 +23,13 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
+      <DarkTheme />
       <Hero />
-      <HomeSelectedWorks locale={locale} />
-      <SectionClients />
+      {/* Secciones del diseño anterior: conservan su fondo claro hasta que cada una se reemplace */}
+      <div className="bg-off-white text-black">
+        <HomeSelectedWorks locale={locale} />
+        <SectionClients />
+      </div>
     </>
   );
 }

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { AwardIcon } from '@/components/ui/AwardIcon';
+import { CoverImage } from '@/components/ui/CoverImage';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
 import { FESTIVALS, MEDAL_ORDER, countMedals, festivalTotals, type Festival } from '@/lib/awards';
 
@@ -18,7 +19,7 @@ function FestivalFrame({ festival, sizes }: { festival: Festival; sizes: string 
   return (
     <div className={`relative grid h-full w-full place-items-center ${festival.cover ? 'bg-[#121212]' : 'bg-red'}`}>
       {festival.cover && (
-        <Image src={festival.cover} alt="" fill sizes={sizes} className="object-cover opacity-80 grayscale" />
+        <CoverImage src={festival.cover} alt="" fill sizes={sizes} className="object-cover opacity-80 grayscale" />
       )}
       <Image
         src={festival.logo}
@@ -169,7 +170,10 @@ export function AwardsSequence() {
                       exit={{ opacity: 0, y: -14 }}
                       transition={{ duration: 0.35, ease: EASE }}
                     >
-                      <FestivalSummary festival={festival} />
+                      {/* Solo el trofeo: el nombre gigante y la columna derecha ya dicen el festival y sus premios */}
+                      {festival.icon && (
+                        <AwardIcon src={festival.icon} className="h-[clamp(90px,17vh,190px)] w-[clamp(90px,17vh,190px)]" />
+                      )}
                     </motion.div>
                   </AnimatePresence>
                 </div>

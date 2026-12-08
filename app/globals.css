@@ -100,10 +100,14 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   background-color: var(--color-black);
 }
 
-/* El reel no llega a los bordes: queda en un marco redondeado debajo del header */
+/* El reel no llega a los bordes: queda en un marco redondeado debajo del header.
+   Dentro del túnel ocupa todo el fondo (sin marco negro) y el margen aparece recién al llegar. */
 .tunnel-end,
 .tunnel-end-static {
-  padding: 76px 12px 12px;
+  --frame-top:  76px;
+  --frame-side: 12px;
+  padding: calc(var(--frame-top) * var(--tunnel-frame, 1)) calc(var(--frame-side) * var(--tunnel-frame, 1))
+    calc(var(--frame-side) * var(--tunnel-frame, 1));
 }
 
 .tunnel-reel {
@@ -113,7 +117,8 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 @media (min-width: 768px) {
   .tunnel-end,
   .tunnel-end-static {
-    padding: 124px 24px 24px;
+    --frame-top:  124px;
+    --frame-side: 24px;
   }
 }
 

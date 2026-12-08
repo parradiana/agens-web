@@ -74,6 +74,8 @@ export function HomeIntroTunnel() {
   });
   // El túnel termina de abrirse antes del final, así el reel queda un momento quieto en su marco
   const progress = useTransform(scrollYProgress, [0, 0.85], [0, 1], { clamp: true });
+  // El margen alrededor del reel aparece al final, cuando las paredes ya salieron de cuadro
+  const frame = useTransform(scrollYProgress, [0.82, 1], [0, 1], { clamp: true });
   const hintOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0], { clamp: true });
 
   const scrollToWorks = () => {
@@ -93,7 +95,7 @@ export function HomeIntroTunnel() {
   return (
     <section ref={sectionRef} id="hero" className="relative -mt-[129px] h-[280vh] w-full" aria-label="Hero">
       <div className="tunnel-stage sticky top-0 h-screen overflow-hidden bg-black" data-variant={variant}>
-        <motion.div className="tunnel-room" style={{ '--tunnel-progress': progress } as CSSProperties}>
+        <motion.div className="tunnel-room" style={{ '--tunnel-progress': progress, '--tunnel-frame': frame } as CSSProperties}>
           <div className="tunnel-end">
             <ReelVideo />
           </div>

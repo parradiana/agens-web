@@ -128,8 +128,9 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
     calc(var(--frame-side) * var(--tunnel-frame, 1));
 }
 
+/* Mismo radio que el visor de trabajos; --tunnel-radius-scale lo compensa mientras el reel está lejos */
 .tunnel-reel {
-  border-radius: clamp(16px, 1.8vw, 30px);
+  border-radius: calc(clamp(14px, 1.6vw, 28px) * var(--tunnel-radius-scale, 1));
 }
 
 @media (min-width: 768px) {
@@ -144,7 +145,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   position:            absolute;
   overflow:            hidden;
   background-color:    var(--color-black);
-  color:               var(--color-off-white);
+  color:               var(--color-red);
   font-weight:         700;
   letter-spacing:      -0.05em;
   line-height:         0.8;
@@ -174,18 +175,11 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 .tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
 
 .tunnel-row {
-  display:   block;
-  animation: tunnel-drift 70s linear infinite;
+  display: block;
 }
 
-.tunnel-row-reverse {
-  animation-direction: reverse;
-  animation-duration:  90s;
-}
-
-@keyframes tunnel-drift {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.tunnel-row-offset {
+  transform: translateX(-1.6em);
 }
 
 /* ─── Utility: hide scrollbar ─────────────────────────────── */

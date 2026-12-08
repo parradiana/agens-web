@@ -5,8 +5,15 @@ import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 
-/** Cada pared lleva la marca AGENSAGENCY (como el logo), quieta y estirada hasta ocupar la pared entera. */
-const WALLS = ['top', 'bottom', 'left', 'right'] as const;
+const WALL_TEXT = Array(12).fill('AGENS').join(' ') + ' ';
+
+/** Cada pared lleva dos filas: una de trazo pesado en blanco roto y otra de trazo fino en rojo. */
+const WALLS = [
+  { side: 'top', rows: ['bold', 'thin'] },
+  { side: 'bottom', rows: ['thin', 'bold'] },
+  { side: 'left', rows: ['bold', 'thin'] },
+  { side: 'right', rows: ['thin', 'bold'] },
+] as const;
 
 function ReelVideo() {
   return (
@@ -26,7 +33,7 @@ function ReelVideo() {
 }
 
 /**
- * Apertura de la home: un túnel con la marca AGENSAGENCY en cada pared, que el scroll atraviesa
+ * Apertura de la home: un túnel de tipografía "AGENS" que el scroll atraviesa
  * hasta que el reel, al fondo, queda en un marco redondeado debajo del header.
  */
 export function HomeIntroTunnel() {
@@ -66,14 +73,20 @@ export function HomeIntroTunnel() {
             <ReelVideo />
           </div>
 
-          {WALLS.map((side) => (
-            <div key={side} className={`tunnel-wall tunnel-wall-${side}`} aria-hidden="true">
-              <svg className="block h-full w-full" viewBox="0 0 742 74" preserveAspectRatio="none">
-                <text x="0" y="73" textLength="742" lengthAdjust="spacingAndGlyphs" className="tunnel-word">
-                  <tspan fontWeight="900">AGENS</tspan>
-                  <tspan fontWeight="200">AGENCY</tspan>
-                </text>
-              </svg>
+          {WALLS.map((wall) => (
+            <div key={wall.side} className={`tunnel-wall tunnel-wall-${wall.side}`} aria-hidden="true">
+              <div className="absolute inset-0 flex flex-col justify-around">
+                {wall.rows.map((weight, index) => (
+                  <span
+                    key={index}
+                    className={`tunnel-row ${weight === 'thin' ? 'font-extralight text-red' : ''} ${
+                      index % 2 === 1 ? 'tunnel-row-reverse' : ''
+                    }`}
+                  >
+                    {WALL_TEXT}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </motion.div>

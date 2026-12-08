@@ -62,8 +62,8 @@ body[data-theme="dark"] header.fixed::before {
   inset:          0 0 -10px 0;
   z-index:        -1;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter:         blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) brightness(0.55);
+  backdrop-filter:         blur(22px) brightness(0.55);
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
   mask-image:         linear-gradient(#000 60%, transparent);
 }
@@ -143,36 +143,50 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 .tunnel-wall {
   position:            absolute;
   overflow:            hidden;
-  padding:             2.5vh 2.5vw;
   background-color:    var(--color-black);
+  color:               var(--color-off-white);
+  font-weight:         700;
+  letter-spacing:      -0.05em;
+  line-height:         0.8;
+  white-space:         nowrap;
   backface-visibility: hidden;
-}
-
-.tunnel-word {
-  fill:           var(--color-red);
-  font-family:    var(--font-sans);
-  font-size:      100px;
-  letter-spacing: -5px;
 }
 
 .tunnel-wall-top,
 .tunnel-wall-bottom {
-  left:   0;
-  width:  100vw;
-  height: var(--tunnel-depth);
+  left:      0;
+  width:     100vw;
+  height:    var(--tunnel-depth);
+  font-size: 44vw;
 }
 
 .tunnel-wall-left,
 .tunnel-wall-right {
-  top:    0;
-  width:  var(--tunnel-depth);
-  height: 100vh;
+  top:       0;
+  width:     var(--tunnel-depth);
+  height:    100vh;
+  font-size: 54vh;
 }
 
 .tunnel-wall-top    { top: 0;    transform-origin: top center;    transform: rotateX(-90deg); }
 .tunnel-wall-bottom { bottom: 0; transform-origin: bottom center; transform: rotateX(90deg); }
 .tunnel-wall-left   { left: 0;   transform-origin: left center;   transform: rotateY(90deg); }
 .tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
+
+.tunnel-row {
+  display:   block;
+  animation: tunnel-drift 70s linear infinite;
+}
+
+.tunnel-row-reverse {
+  animation-direction: reverse;
+  animation-duration:  90s;
+}
+
+@keyframes tunnel-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {

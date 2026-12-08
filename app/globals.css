@@ -80,12 +80,12 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 
 /* ─── Home: túnel tipográfico de apertura ─────────────────── */
 .tunnel-stage {
-  perspective:        62vh;
+  perspective:        70vh;
   perspective-origin: 50% 50%;
 }
 
 .tunnel-room {
-  --tunnel-depth:  170vh;
+  --tunnel-depth:  130vh;
   position:        absolute;
   inset:           0;
   transform-style: preserve-3d;
@@ -98,6 +98,23 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   inset:            0;
   transform:        translateZ(calc(var(--tunnel-depth) * -1));
   background-color: var(--color-black);
+}
+
+/* El reel no llega a los bordes: queda en un marco redondeado debajo del header */
+.tunnel-end,
+.tunnel-end-static {
+  padding: 76px 12px 12px;
+}
+
+.tunnel-reel {
+  border-radius: clamp(16px, 1.8vw, 30px);
+}
+
+@media (min-width: 768px) {
+  .tunnel-end,
+  .tunnel-end-static {
+    padding: 124px 24px 24px;
+  }
 }
 
 .tunnel-wall {
@@ -117,7 +134,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   left:      0;
   width:     100vw;
   height:    var(--tunnel-depth);
-  font-size: 44vw;
+  font-size: 30vw;
 }
 
 .tunnel-wall-left,
@@ -125,7 +142,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   top:       0;
   width:     var(--tunnel-depth);
   height:    100vh;
-  font-size: 54vh;
+  font-size: 37vh;
 }
 
 .tunnel-wall-top    { top: 0;    transform-origin: top center;    transform: rotateX(-90deg); }

@@ -96,6 +96,8 @@
     "viewProject": "Ver proyecto"
   },
   "WorkDetailPage": {
+    "case": "Video del caso",
+    "playCase": "Ver el caso",
     "section": "Trabajos",
     "development": "Desarrollo",
     "rationale": "Racional",

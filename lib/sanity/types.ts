@@ -37,6 +37,8 @@ export interface Work {
   order?: number
   accentColor?: string
   heroVideoUrl?: string
+  /** Video del caso, si se cargó en el studio */
+  caseVideoUrl?: string
   portadaUrl?: string
   previewUrl?: string
   racionalImageUrl?: string

@@ -21,11 +21,11 @@ export function WorkDetailRelated({ works }: WorkDetailRelatedProps) {
   const t = useTranslations('WorkDetailPage');
 
   return (
-    <section className="pt-10 pb-10 lg:pt-[50px] lg:pb-[50px]">
+    <section className="pb-[12vh] pt-10 lg:pt-[50px]">
       <Container className="flex flex-col gap-6 lg:gap-[25px]">
 
         {/* Section title */}
-        <h2 className="text-center font-sans text-[18px] font-normal uppercase text-black md:text-[20px] lg:text-[25px]">
+        <h2 className="font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
           [{t('related')}]
         </h2>
 
@@ -49,29 +49,23 @@ export function WorkDetailRelated({ works }: WorkDetailRelatedProps) {
                   src={work.previewUrl}
                   alt={`${work.brand} — ${work.title}`}
                   fill
-                  className="object-cover"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  wrapperClassName="relative aspect-[529/343] w-full"
+                  wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] aspect-[529/343] w-full"
                 />
               ) : (
-                <div className="aspect-[529/343] w-full bg-gray" />
+                <div className="aspect-[529/343] w-full bg-[#121212]" />
               )}
 
               {/* Info */}
-              <div className="mt-3 flex items-start gap-3 lg:mt-4 lg:gap-4">
-                <span className="shrink-0 font-secondary text-[20px] font-semibold text-black lg:text-[30px]">
-                  [{work.brand}]
+              <p className="mt-[clamp(10px,1.2vw,20px)] font-sans text-[clamp(30px,3.6vw,68px)] font-bold uppercase leading-[0.84] tracking-[-0.06em] text-red">
+                {work.brand}
+              </p>
+              <div className="mt-[1.2vh] flex items-baseline justify-between gap-4 border-t border-off-white/25 pt-[1.2vh]">
+                <p className="font-sans text-[clamp(14px,1.2vw,20px)] text-off-white">{work.title}</p>
+                <span className="shrink-0 font-sans text-[12px] uppercase text-off-white/55 transition-colors duration-300 group-hover:text-red">
+                  {t('viewMore')} →
                 </span>
-
-                <div className="flex flex-1 flex-col gap-1">
-                  <p className="font-sans text-[16px] leading-[1.15] font-normal text-black lg:text-[20px] lg:leading-[23px]">
-                    {work.title.toUpperCase()}
-                  </p>
-
-                  <span className="font-sans text-[14px] font-normal lowercase text-black transition-all group-hover:underline group-hover:underline-offset-2 lg:text-[20px]">
-                    {t('viewMore')}.
-                  </span>
-                </div>
               </div>
             </Link>
           ))}

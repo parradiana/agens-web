@@ -59,13 +59,31 @@ body[data-theme="dark"] header.fixed {
 body[data-theme="dark"] header.fixed::before {
   content:        '';
   position:       absolute;
-  inset:          0 0 -24px 0;
+  inset:          0 0 -10px 0;
   z-index:        -1;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(28px) saturate(2.2) brightness(1.1);
-  backdrop-filter:         blur(28px) saturate(2.2) brightness(1.1);
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image:         linear-gradient(#000 55%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter:         blur(22px) saturate(1.5);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image:         linear-gradient(#000 60%, transparent);
+}
+
+/* Header más bajo y con marca y menú más chicos en las páginas con tema oscuro */
+@media (min-width: 768px) {
+  body[data-theme="dark"] header.fixed > div {
+    padding-top:    26px;
+    padding-bottom: 16px;
+  }
+
+  body[data-theme="dark"] header.fixed > div > a svg {
+    height: 30px;
+  }
+
+  body[data-theme="dark"] header.fixed nav a,
+  body[data-theme="dark"] header.fixed nav button,
+  body[data-theme="dark"] header.fixed > div > div > div button {
+    font-size: 17px;
+  }
 }
 
 body[data-theme="dark"] header button[class*="border-black"]:not([data-mobile-menu] *) {
@@ -117,7 +135,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 @media (min-width: 768px) {
   .tunnel-end,
   .tunnel-end-static {
-    --frame-top:  124px;
+    --frame-top:  84px;
     --frame-side: 24px;
   }
 }
@@ -156,38 +174,29 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 .tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
 
 .tunnel-row {
-  display:   block;
-  animation: tunnel-drift 26s linear infinite;
+  display: block;
+  width:   max-content;
 }
 
-/* La frase va más chica que AGENS para que se llegue a leer */
-.tunnel-row-tagline {
-  width:          max-content;
-  font-size:      0.3em;
-  letter-spacing: -0.03em;
-  animation-duration: 60s;
+/* Por defecto AGENCY va en rojo; las variantes en evaluación (?hero=white|red|glow) lo cambian */
+.tunnel-agency {
+  color: var(--color-red);
 }
 
-/* Variantes en evaluación (?hero=red, ?hero=glow) */
+.tunnel-stage[data-variant="white"] .tunnel-agency,
+.tunnel-stage[data-variant="glow"] .tunnel-agency {
+  color: inherit;
+}
+
 .tunnel-stage[data-variant="red"] .tunnel-wall {
   color: var(--color-red);
 }
 
 /* Resplandor rojo que sale del fondo del túnel, como el de "Trabajos seleccionados" */
-.tunnel-stage[data-variant="glow"] .tunnel-wall-top    { background-image: linear-gradient(to top, rgb(212 23 10 / 0.42), transparent 80%); }
+.tunnel-stage[data-variant="glow"] .tunnel-wall-top    { background-image: linear-gradient(to top,    rgb(212 23 10 / 0.42), transparent 80%); }
 .tunnel-stage[data-variant="glow"] .tunnel-wall-bottom { background-image: linear-gradient(to bottom, rgb(212 23 10 / 0.42), transparent 80%); }
-.tunnel-stage[data-variant="glow"] .tunnel-wall-left   { background-image: linear-gradient(to left,  rgb(212 23 10 / 0.42), transparent 80%); }
+.tunnel-stage[data-variant="glow"] .tunnel-wall-left   { background-image: linear-gradient(to left,   rgb(212 23 10 / 0.42), transparent 80%); }
 .tunnel-stage[data-variant="glow"] .tunnel-wall-right  { background-image: linear-gradient(to right,  rgb(212 23 10 / 0.42), transparent 80%); }
-
-.tunnel-row-reverse {
-  animation-direction: reverse;
-  animation-duration:  34s;
-}
-
-@keyframes tunnel-drift {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
 
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {

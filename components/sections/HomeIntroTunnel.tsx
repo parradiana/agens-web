@@ -1,43 +1,26 @@
 'use client';
 
-import { useRef, useSyncExternalStore, type CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
+import { useQueryVariant } from '@/lib/use-query-variant';
 
-const WALL_TEXT = Array(12).fill('AGENS').join(' ') + ' ';
+const WORDMARK_REPEATS = 8;
 
 /**
  * Variantes del túnel en evaluación; se eligen con `?hero=` en la dirección.
- * - tagline (por defecto): AGENS y la frase de la agencia, todo en blanco
- * - white: sólo AGENS en blanco
- * - red: sólo AGENS en rojo
- * - glow: AGENS en blanco con el resplandor rojo de "Trabajos seleccionados"
+ * - duo (por defecto): AGENS en blanco y AGENCY en rojo
+ * - white: todo en blanco
+ * - red: todo en rojo
+ * - glow: todo en blanco con el resplandor rojo de "Trabajos seleccionados"
  * Cuando se elija una, se borran las demás y este selector.
  */
-const VARIANTS = ['tagline', 'white', 'red', 'glow'] as const;
-type Variant = (typeof VARIANTS)[number];
+const VARIANTS = ['duo', 'white', 'red', 'glow'] as const;
 
-function subscribeToNothing() {
-  return () => {};
-}
-
-function readVariant(): Variant {
-  const value = new URLSearchParams(window.location.search).get('hero');
-  return VARIANTS.find((variant) => variant === value) ?? 'tagline';
-}
-
-function readDefaultVariant(): Variant {
-  return 'tagline';
-}
-
-/** Cada pared lleva tres filas que alternan trazo pesado y trazo fino. */
-const WALLS = [
-  { side: 'top', rows: ['bold', 'thin', 'bold'] },
-  { side: 'bottom', rows: ['thin', 'bold', 'thin'] },
-  { side: 'left', rows: ['bold', 'thin', 'bold'] },
-  { side: 'right', rows: ['thin', 'bold', 'thin'] },
-] as const;
+/** Cada pared lleva tres filas quietas, corridas entre sí para que la marca no quede alineada. */
+const WALLS = ['top', 'bottom', 'left', 'right'] as const;
+const ROW_OFFSETS = ['-4%', '-22%', '-13%'] as const;
 
 function ReelVideo() {
   return (
@@ -57,14 +40,12 @@ function ReelVideo() {
 }
 
 /**
- * Apertura de la home: un túnel de tipografía "AGENS" que el scroll atraviesa
+ * Apertura de la home: un túnel de tipografía "AGENSAGENCY" que el scroll atraviesa
  * hasta que el reel, al fondo, queda en un marco redondeado debajo del header.
  */
 export function HomeIntroTunnel() {
   const t = useTranslations('Hero');
-  const tHome = useTranslations('HomePage');
-  const variant = useSyncExternalStore(subscribeToNothing, readVariant, readDefaultVariant);
-  const tagline = Array(6).fill(tHome('tagline').replace(/^\/+/, '')).join(' — ') + ' — ';
+  const variant = useQueryVariant('hero', VARIANTS, 'duo');
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -100,23 +81,18 @@ export function HomeIntroTunnel() {
             <ReelVideo />
           </div>
 
-          {WALLS.map((wall) => (
-            <div key={wall.side} className={`tunnel-wall tunnel-wall-${wall.side}`} aria-hidden="true">
+          {WALLS.map((side) => (
+            <div key={side} className={`tunnel-wall tunnel-wall-${side}`} aria-hidden="true">
               <div className="absolute inset-0 flex flex-col justify-around">
-                {wall.rows.map((weight, index) => {
-                  const showTagline = weight === 'thin' && variant === 'tagline';
-
-                  return (
-                    <span
-                      key={index}
-                      className={`tunnel-row ${weight === 'thin' ? 'font-extralight' : ''} ${
-                        showTagline ? 'tunnel-row-tagline' : ''
-                      } ${index % 2 === 1 ? 'tunnel-row-reverse' : ''}`}
-                    >
-                      {showTagline ? tagline : WALL_TEXT}
-                    </span>
-                  );
-                })}
+                {ROW_OFFSETS.map((offset) => (
+                  <span key={offset} className="tunnel-row" style={{ transform: `translateX(${offset})` }}>
+                    {Array.from({ length: WORDMARK_REPEATS }, (_, index) => (
+                      <span key={index} className="mr-[0.22em]">
+                        AGENS<span className="tunnel-agency font-extralight">AGENCY</span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

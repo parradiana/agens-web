@@ -79,6 +79,26 @@ export async function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Marca gigante: por ahora sólo se muestra en las páginas con tema oscuro (home) */}
+      <svg
+        className="footer-mark w-full"
+        viewBox="0 0 742 84"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label="AgensAgency"
+      >
+        <text
+          x="0"
+          y="78"
+          textLength="742"
+          lengthAdjust="spacingAndGlyphs"
+          className="fill-red font-sans text-[100px] tracking-[-5px]"
+        >
+          <tspan fontWeight="700">AGENS</tspan>
+          <tspan fontWeight="200">AGENCY</tspan>
+        </text>
+      </svg>
     </footer>
   );
 }

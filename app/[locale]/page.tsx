@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { HomeContactCta } from '@/components/sections/HomeContactCta';
 import { HomeAwards } from '@/components/sections/HomeAwards';
 import { HomeManifesto } from '@/components/sections/HomeManifesto';
 import { HomeIntroTunnel } from '@/components/sections/HomeIntroTunnel';
@@ -31,6 +32,7 @@ export default async function HomePage({ params }: Props) {
       <HomeManifesto />
       <HomeAwards />
       <SectionClients />
+      <HomeContactCta />
     </>
   );
 }

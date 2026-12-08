@@ -164,3 +164,17 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
     clip-path: polygon(0 17%, 75% 17%, 76.5% 0, 100% 0, 100% 100%, 0 100%);
   }
 }
+
+/* ─── Footer: marca gigante en las páginas con tema oscuro ── */
+.footer-mark {
+  display: none;
+}
+
+body[data-theme="dark"] .footer-mark {
+  display:       block;
+  margin-bottom: -1.2vw;
+}
+
+body[data-theme="dark"] .footer-clip {
+  clip-path: none;
+}

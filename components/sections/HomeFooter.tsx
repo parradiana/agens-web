@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { HomeContactCta } from './HomeContactCta';
 
-const LINK_CLASSES = 'border-t border-black pt-[5px] hover:underline';
+const LINK_CLASSES = 'border-t border-off-white/60 pt-[5px] transition-colors duration-300 hover:text-red';
 
 /** Cierre de la home: llamado a contacto, links en una grilla compacta y la marca gigante. */
 export async function HomeFooter() {
@@ -10,7 +10,7 @@ export async function HomeFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contacto" className="overflow-hidden bg-off-white px-4 pt-[9vh] text-black md:px-[50px]">
+    <footer id="contacto" className="overflow-hidden border-t border-off-white/15 bg-black px-4 pt-[9vh] text-off-white md:px-[50px]">
       <div className="flex flex-wrap items-end justify-between gap-[30px]">
         <HomeContactCta />
 
@@ -40,7 +40,7 @@ export async function HomeFooter() {
           <Link href="/politicas" className={LINK_CLASSES}>
             {t('policies')}
           </Link>
-          <span className="border-t border-black pt-[5px]">©{year} AgensAgency</span>
+          <span className="border-t border-off-white/60 pt-[5px]">©{year} AgensAgency</span>
         </nav>
       </div>
 
@@ -56,7 +56,7 @@ export async function HomeFooter() {
           y="78"
           textLength="742"
           lengthAdjust="spacingAndGlyphs"
-          className="fill-black font-sans text-[100px] tracking-[-5px]"
+          className="fill-red font-sans text-[100px] tracking-[-5px]"
         >
           <tspan fontWeight="700">AGENS</tspan>
           <tspan fontWeight="200">AGENCY</tspan>

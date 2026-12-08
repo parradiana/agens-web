@@ -65,6 +65,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     key: 'echo',
+    icon: '/awards/premio-echo.svg',
     name: 'Echo',
     edition: 'ECHO Awards LATAM',
     cover: bucketUrl('cabify-macaya/portada-cabify-macaya.webp'),

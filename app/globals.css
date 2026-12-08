@@ -71,8 +71,8 @@ body[data-theme="dark"] header.fixed::before {
 /* Header más bajo y con marca y menú más chicos en las páginas con tema oscuro */
 @media (min-width: 768px) {
   body[data-theme="dark"] header.fixed > div {
-    padding-top:    26px;
-    padding-bottom: 16px;
+    padding-top:    36px;
+    padding-bottom: 26px;
   }
 
   body[data-theme="dark"] header.fixed > div > a svg {
@@ -135,7 +135,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
 @media (min-width: 768px) {
   .tunnel-end,
   .tunnel-end-static {
-    --frame-top:  84px;
+    --frame-top:  100px;
     --frame-side: 24px;
   }
 }
@@ -152,8 +152,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   fill:           var(--color-red);
   font-family:    var(--font-sans);
   font-size:      100px;
-  font-weight:    900;
-  letter-spacing: -4px;
+  letter-spacing: -5px;
 }
 
 .tunnel-wall-top,

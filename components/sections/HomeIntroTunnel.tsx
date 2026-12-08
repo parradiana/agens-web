@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 
-/** Cada pared lleva la palabra AGENS, quieta y estirada hasta ocupar la pared entera. */
+/** Cada pared lleva la marca AGENSAGENCY (como el logo), quieta y estirada hasta ocupar la pared entera. */
 const WALLS = ['top', 'bottom', 'left', 'right'] as const;
 
 function ReelVideo() {
@@ -26,7 +26,7 @@ function ReelVideo() {
 }
 
 /**
- * Apertura de la home: un túnel con la palabra AGENS en cada pared, que el scroll atraviesa
+ * Apertura de la home: un túnel con la marca AGENSAGENCY en cada pared, que el scroll atraviesa
  * hasta que el reel, al fondo, queda en un marco redondeado debajo del header.
  */
 export function HomeIntroTunnel() {
@@ -68,9 +68,10 @@ export function HomeIntroTunnel() {
 
           {WALLS.map((side) => (
             <div key={side} className={`tunnel-wall tunnel-wall-${side}`} aria-hidden="true">
-              <svg className="block h-full w-full" viewBox="0 0 318 74" preserveAspectRatio="none">
-                <text x="0" y="73" textLength="318" lengthAdjust="spacingAndGlyphs" className="tunnel-word">
-                  AGENS
+              <svg className="block h-full w-full" viewBox="0 0 742 74" preserveAspectRatio="none">
+                <text x="0" y="73" textLength="742" lengthAdjust="spacingAndGlyphs" className="tunnel-word">
+                  <tspan fontWeight="900">AGENS</tspan>
+                  <tspan fontWeight="200">AGENCY</tspan>
                 </text>
               </svg>
             </div>

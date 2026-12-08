@@ -51,8 +51,10 @@ export default async function TrabajosPage({ params }: Props) {
               <ScrollReveal
                 key={work.slug}
                 className={index === 0 ? 'md:col-span-2' : ''}
-                offsetY={120}
-                scaleFrom={0.96}
+                offsetY={160}
+                scaleFrom={0.92}
+                // Como las tarjetas de la home: cada columna llega apenas girada hacia su lado
+                rotateFrom={index === 0 ? 0 : index % 2 === 1 ? -3 : 3}
                 delay={index === 0 ? 0 : ((index - 1) % 2) * 0.14}
               >
                 <WorkTile

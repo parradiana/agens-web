@@ -148,9 +148,7 @@ export default async function TrabajoPage({ params }: Props) {
       )}
 
       {work.stillsUrls && work.stillsUrls.length > 0 && (
-        <ScrollReveal>
-          <WorkDetailStills stillsUrls={work.stillsUrls} brand={work.brand} />
-        </ScrollReveal>
+        <WorkDetailStills stillsUrls={work.stillsUrls} brand={work.brand} />
       )}
 
       {work.fichaTecnica && work.fichaTecnica.length > 0 && (
@@ -160,9 +158,7 @@ export default async function TrabajoPage({ params }: Props) {
       )}
 
       {resolvedRelated.length > 0 && (
-        <ScrollReveal>
-          <WorkDetailRelated works={resolvedRelated} />
-        </ScrollReveal>
+        <WorkDetailRelated works={resolvedRelated} />
       )}
 
       <HomeFooter />

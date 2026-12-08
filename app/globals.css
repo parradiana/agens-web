@@ -182,16 +182,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   }
 }
 
-/* ─── Footer: marca gigante en las páginas con tema oscuro ── */
-.footer-mark {
-  display: none;
-}
-
-body[data-theme="dark"] .footer-mark {
-  display:       block;
-  margin-bottom: -1.2vw;
-}
-
+/* ─── Footer: la home (tema oscuro) trae su propio cierre ─── */
 body[data-theme="dark"] .footer-clip {
-  clip-path: none;
+  display: none;
 }

@@ -51,6 +51,8 @@
     "cta": "Get in Touch",
     "clientsTitle": "[clients]",
     "clientsAriaLabel": "Our client logos",
+    "clientsHeadline": "Brands that _trust us_",
+    "clientsLead": "We work with brands that want ideas that outlast a campaign.",
     "prevWork": "Previous work",
     "nextWork": "Next work",
     "goToWork": "Go to work {number}: {brand}",

@@ -30,10 +30,7 @@ export default async function HomePage({ params }: Props) {
       <HomeWorksShowcase />
       <HomeManifesto />
       <HomeAwards />
-      {/* Secciones del diseño anterior: conservan su fondo claro hasta que cada una se reemplace */}
-      <div className="bg-off-white text-black">
-        <SectionClients />
-      </div>
+      <SectionClients />
     </>
   );
 }

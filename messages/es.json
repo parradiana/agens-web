@@ -70,7 +70,11 @@
     "credits": "ficha técnica",
     "related": "Trabajos relacionados",
     "backToWorks": "Volver a trabajos",
-    "viewMore": "Ver más"
+    "viewMore": "Ver más",
+    "unmuteVideo": "Activar sonido",
+    "muteVideo": "Silenciar",
+    "playVideo": "Reproducir",
+    "pauseVideo": "Pausar"
   },
   "AboutPage": {
     "whoWeAreTitle": "Quiénes somos",

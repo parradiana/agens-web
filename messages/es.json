@@ -50,7 +50,18 @@
     "viewMore": "Ver más",
     "cta": "Contactanos",
     "clientsTitle": "[clientes]",
-    "clientsAriaLabel": "Logos de nuestros clientes"
+    "clientsAriaLabel": "Logos de nuestros clientes",
+    "prevWork": "Trabajo anterior",
+    "nextWork": "Trabajo siguiente",
+    "goToWork": "Ir al trabajo {number}: {brand}",
+    "playReel": "Play reel",
+    "playVideo": "Reproducir",
+    "pauseVideo": "Pausa",
+    "soundOn": "Activar sonido",
+    "soundOff": "Silenciar",
+    "viewProject": "Ver proyecto",
+    "rotateHint": "Girá tu celular para verlo completo",
+    "rotateSkip": "Ver igual"
   },
   "WorksPage": {
     "viewMore": "Ver más",

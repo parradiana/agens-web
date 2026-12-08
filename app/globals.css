@@ -121,7 +121,7 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   position:            absolute;
   overflow:            hidden;
   background-color:    var(--color-black);
-  color:               #1e1e1e;
+  color:               var(--color-off-white);
   font-weight:         700;
   letter-spacing:      -0.05em;
   line-height:         0.8;
@@ -154,6 +154,25 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   display:   block;
   animation: tunnel-drift 26s linear infinite;
 }
+
+/* La frase va más chica que AGENS para que se llegue a leer */
+.tunnel-row-tagline {
+  width:          max-content;
+  font-size:      0.3em;
+  letter-spacing: -0.03em;
+  animation-duration: 60s;
+}
+
+/* Variantes en evaluación (?hero=red, ?hero=glow) */
+.tunnel-stage[data-variant="red"] .tunnel-wall {
+  color: var(--color-red);
+}
+
+/* Resplandor rojo que sale del fondo del túnel, como el de "Trabajos seleccionados" */
+.tunnel-stage[data-variant="glow"] .tunnel-wall-top    { background-image: linear-gradient(to top, rgb(212 23 10 / 0.42), transparent 80%); }
+.tunnel-stage[data-variant="glow"] .tunnel-wall-bottom { background-image: linear-gradient(to bottom, rgb(212 23 10 / 0.42), transparent 80%); }
+.tunnel-stage[data-variant="glow"] .tunnel-wall-left   { background-image: linear-gradient(to left,  rgb(212 23 10 / 0.42), transparent 80%); }
+.tunnel-stage[data-variant="glow"] .tunnel-wall-right  { background-image: linear-gradient(to right,  rgb(212 23 10 / 0.42), transparent 80%); }
 
 .tunnel-row-reverse {
   animation-direction: reverse;

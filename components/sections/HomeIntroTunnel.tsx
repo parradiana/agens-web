@@ -1,13 +1,37 @@
 'use client';
 
-import { useRef, type CSSProperties } from 'react';
+import { useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { HERO_REEL_VIDEO, HERO_REEL_POSTER } from '@/lib/assets';
 
 const WALL_TEXT = Array(12).fill('AGENS').join(' ') + ' ';
 
-/** Cada pared lleva tres filas que alternan trazo pesado en blanco roto y trazo fino en rojo. */
+/**
+ * Variantes del túnel en evaluación; se eligen con `?hero=` en la dirección.
+ * - tagline (por defecto): AGENS y la frase de la agencia, todo en blanco
+ * - white: sólo AGENS en blanco
+ * - red: sólo AGENS en rojo
+ * - glow: AGENS en blanco con el resplandor rojo de "Trabajos seleccionados"
+ * Cuando se elija una, se borran las demás y este selector.
+ */
+const VARIANTS = ['tagline', 'white', 'red', 'glow'] as const;
+type Variant = (typeof VARIANTS)[number];
+
+function subscribeToNothing() {
+  return () => {};
+}
+
+function readVariant(): Variant {
+  const value = new URLSearchParams(window.location.search).get('hero');
+  return VARIANTS.find((variant) => variant === value) ?? 'tagline';
+}
+
+function readDefaultVariant(): Variant {
+  return 'tagline';
+}
+
+/** Cada pared lleva tres filas que alternan trazo pesado y trazo fino. */
 const WALLS = [
   { side: 'top', rows: ['bold', 'thin', 'bold'] },
   { side: 'bottom', rows: ['thin', 'bold', 'thin'] },
@@ -38,6 +62,9 @@ function ReelVideo() {
  */
 export function HomeIntroTunnel() {
   const t = useTranslations('Hero');
+  const tHome = useTranslations('HomePage');
+  const variant = useSyncExternalStore(subscribeToNothing, readVariant, readDefaultVariant);
+  const tagline = Array(6).fill(tHome('tagline').replace(/^\/+/, '')).join(' — ') + ' — ';
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -65,7 +92,7 @@ export function HomeIntroTunnel() {
 
   return (
     <section ref={sectionRef} id="hero" className="relative -mt-[129px] h-[280vh] w-full" aria-label="Hero">
-      <div className="tunnel-stage sticky top-0 h-screen overflow-hidden bg-black">
+      <div className="tunnel-stage sticky top-0 h-screen overflow-hidden bg-black" data-variant={variant}>
         <motion.div className="tunnel-room" style={{ '--tunnel-progress': progress } as CSSProperties}>
           <div className="tunnel-end">
             <ReelVideo />
@@ -74,16 +101,20 @@ export function HomeIntroTunnel() {
           {WALLS.map((wall) => (
             <div key={wall.side} className={`tunnel-wall tunnel-wall-${wall.side}`} aria-hidden="true">
               <div className="absolute inset-0 flex flex-col justify-around">
-                {wall.rows.map((weight, index) => (
-                  <span
-                    key={index}
-                    className={`tunnel-row ${weight === 'thin' ? 'font-extralight' : ''} ${
-                      index % 2 === 1 ? 'tunnel-row-reverse' : ''
-                    }`}
-                  >
-                    {WALL_TEXT}
-                  </span>
-                ))}
+                {wall.rows.map((weight, index) => {
+                  const showTagline = weight === 'thin' && variant === 'tagline';
+
+                  return (
+                    <span
+                      key={index}
+                      className={`tunnel-row ${weight === 'thin' ? 'font-extralight' : ''} ${
+                        showTagline ? 'tunnel-row-tagline' : ''
+                      } ${index % 2 === 1 ? 'tunnel-row-reverse' : ''}`}
+                    >
+                      {showTagline ? tagline : WALL_TEXT}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}

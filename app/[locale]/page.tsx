@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HomeFooter } from '@/components/sections/HomeFooter';
 import { HomeAwardsCards } from '@/components/sections/HomeAwardsCards';
 import { HomeManifesto } from '@/components/sections/HomeManifesto';
-import { HomeIntroTunnel } from '@/components/sections/HomeIntroTunnel';
+import { HomeIntroLetter } from '@/components/sections/HomeIntroLetter';
 import { HomeWorksShowcase } from '@/components/sections/HomeWorksShowcase';
 import { SectionClients } from '@/components/sections/SectionClients';
 import { DarkTheme } from '@/components/ui/DarkTheme';
@@ -27,7 +27,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <DarkTheme />
-      <HomeIntroTunnel />
+      <HomeIntroLetter />
       <HomeWorksShowcase />
       <HomeManifesto />
       <HomeAwardsCards />

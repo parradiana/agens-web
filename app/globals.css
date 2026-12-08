@@ -182,6 +182,67 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   transform: translateX(-1.6em);
 }
 
+/* ─── Home: letra "A" con volumen y reel que crece hasta su marco ── */
+.letter-stage {
+  perspective: 1400px;
+}
+
+/* Mismo margen lateral y mismo radio que el visor de trabajos, así el reel y el visor quedan alineados */
+.letter-reel-frame {
+  position: absolute;
+  inset:    76px 16px 16px;
+}
+
+.letter-reel {
+  width:         100%;
+  height:        100%;
+  overflow:      hidden;
+  border-radius: calc(clamp(14px, 1.6vw, 28px) * var(--reel-radius-scale, 1));
+  will-change:   transform;
+}
+
+@media (min-width: 768px) {
+  .letter-reel-frame {
+    inset: 100px 50px 30px;
+  }
+}
+
+.letter-sway {
+  transform-style: preserve-3d;
+  animation:       letter-sway 9s ease-in-out infinite alternate;
+}
+
+.letter-volume {
+  position:        relative;
+  transform-style: preserve-3d;
+  font-family:     var(--font-sans);
+  font-size:       min(82vh, 62vw);
+  font-weight:     700;
+  line-height:     0.8;
+  letter-spacing:  -0.05em;
+}
+
+.letter-face,
+.letter-side {
+  display: block;
+}
+
+.letter-face {
+  position: relative;
+  color:    var(--color-red);
+}
+
+.letter-side {
+  position: absolute;
+  inset:    0;
+  color:    #7c0d06;
+}
+
+@keyframes letter-sway {
+  from { transform: rotateY(-14deg) rotateX(4deg); }
+  to   { transform: rotateY(14deg) rotateX(-4deg); }
+}
+
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {
   -ms-overflow-style: none;

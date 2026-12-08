@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { bucketUrl } from '@/lib/assets';
 
@@ -36,9 +37,112 @@ const AWARDS: Award[] = [
   },
 ];
 
-export function HomeAwards() {
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+
+const rowVariants: Variants = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.09 } },
+};
+
+const fadeVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+};
+
+// El nombre del premio sube desde atrás de una máscara
+const prizeVariants: Variants = {
+  hidden: { y: '105%' },
+  shown: { y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+// La caja se destapa de abajo hacia arriba
+const boxVariants: Variants = {
+  hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
+  shown: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease: EASE } },
+};
+
+const logoVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  shown: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: EASE, delay: 0.45 } },
+};
+
+function AwardRow({ award }: { award: Award }) {
   const t = useTranslations('HomePage.awards');
   const reduceMotion = useReducedMotion();
+  const boxRef = useRef<HTMLDivElement>(null);
+  // La portada se desplaza más lento que la página mientras la caja cruza la pantalla
+  const { scrollYProgress } = useScroll({ target: boxRef, offset: ['start end', 'end start'] });
+  const coverY = useTransform(scrollYProgress, [0, 1], ['-9%', '9%']);
+
+  return (
+    <motion.article
+      variants={rowVariants}
+      initial={reduceMotion ? false : 'hidden'}
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.3 }}
+      className="mb-[clamp(18px,3vh,36px)] grid grid-cols-1 items-center gap-[clamp(20px,4vw,70px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    >
+      <div>
+        <motion.p
+          variants={fadeVariants}
+          className="mb-[2vh] font-sans text-[12px] uppercase text-off-white/60 md:text-[clamp(12px,1.1vw,17px)]"
+        >
+          {t(`items.${award.key}.festival`)}
+        </motion.p>
+        <h3 className="overflow-hidden pb-[0.06em] font-sans text-[clamp(38px,6vw,112px)] font-bold uppercase leading-[0.86] tracking-[-0.06em]">
+          <motion.span variants={prizeVariants} className="block">
+            {t(`items.${award.key}.prize`)}
+          </motion.span>
+        </h3>
+        <motion.p variants={fadeVariants} className="mt-[2vh] font-sans text-[clamp(14px,1.5vw,24px)] uppercase">
+          {t(`items.${award.key}.category`)}
+        </motion.p>
+        <motion.p variants={fadeVariants} className="mt-1 font-sans text-[clamp(14px,1.5vw,24px)] text-off-white/60">
+          {t(`items.${award.key}.campaign`)}
+        </motion.p>
+      </div>
+
+      <motion.div
+        ref={boxRef}
+        variants={boxVariants}
+        className={`group relative grid aspect-[16/8] place-items-center overflow-hidden rounded-[clamp(20px,2.6vw,44px)] ${
+          award.cover ? 'bg-[#121212]' : 'bg-red'
+        }`}
+      >
+        {award.cover ? (
+          <motion.div className="absolute inset-0 scale-[1.2]" style={reduceMotion ? undefined : { y: coverY }}>
+            <Image
+              src={award.cover}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover opacity-50 transition duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-80"
+            />
+          </motion.div>
+        ) : (
+          <span
+            className="pointer-events-none absolute -bottom-[34%] -left-[4%] -rotate-12 whitespace-nowrap font-sans text-[clamp(120px,22vw,400px)] font-bold uppercase leading-none tracking-[-0.07em] text-black opacity-20"
+            aria-hidden="true"
+          >
+            {t(`items.${award.key}.prize`)}
+          </span>
+        )}
+        <motion.div variants={logoVariants} className="relative z-[2]">
+          <Image
+            src={award.logo}
+            alt={award.brand}
+            width={280}
+            height={140}
+            className="h-[clamp(34px,5.4vw,96px)] w-auto object-contain brightness-0 drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] invert"
+          />
+        </motion.div>
+      </motion.div>
+    </motion.article>
+  );
+}
+
+export function HomeAwards() {
+  const t = useTranslations('HomePage.awards');
 
   return (
     <section id="premios" className="bg-black px-4 pb-[10vh] pt-[14vh] text-off-white md:px-[50px]">
@@ -50,59 +154,7 @@ export function HomeAwards() {
       </div>
 
       {AWARDS.map((award) => (
-        <article
-          key={award.key}
-          className="mb-[clamp(18px,3vh,36px)] grid grid-cols-1 items-center gap-[clamp(20px,4vw,70px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-        >
-          <div>
-            <p className="mb-[2vh] font-sans text-[12px] uppercase opacity-60 md:text-[clamp(12px,1.1vw,17px)]">
-              {t(`items.${award.key}.festival`)}
-            </p>
-            <h3 className="font-sans text-[clamp(38px,6vw,112px)] font-bold uppercase leading-[0.86] tracking-[-0.06em]">
-              {t(`items.${award.key}.prize`)}
-            </h3>
-            <p className="mt-[2vh] font-sans text-[clamp(14px,1.5vw,24px)] uppercase">
-              {t(`items.${award.key}.category`)}
-            </p>
-            <p className="mt-1 font-sans text-[clamp(14px,1.5vw,24px)] opacity-60">
-              {t(`items.${award.key}.campaign`)}
-            </p>
-          </div>
-
-          <motion.div
-            className={`group relative grid aspect-[16/8] place-items-center overflow-hidden rounded-[clamp(20px,2.6vw,44px)] ${
-              award.cover ? 'bg-[#121212]' : 'bg-red'
-            }`}
-            initial={reduceMotion ? false : { opacity: 0, y: 50, scale: 0.96 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            {award.cover ? (
-              <Image
-                src={award.cover}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 58vw"
-                className="object-cover opacity-50 transition duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-80"
-              />
-            ) : (
-              <span
-                className="pointer-events-none absolute -bottom-[34%] -left-[4%] -rotate-12 whitespace-nowrap font-sans text-[clamp(120px,22vw,400px)] font-bold uppercase leading-none tracking-[-0.07em] text-black opacity-20"
-                aria-hidden="true"
-              >
-                {t(`items.${award.key}.prize`)}
-              </span>
-            )}
-            <Image
-              src={award.logo}
-              alt={award.brand}
-              width={280}
-              height={140}
-              className="relative z-[2] h-[clamp(34px,5.4vw,96px)] w-auto object-contain brightness-0 drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] invert"
-            />
-          </motion.div>
-        </article>
+        <AwardRow key={award.key} award={award} />
       ))}
     </section>
   );

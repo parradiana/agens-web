@@ -78,6 +78,76 @@ body[data-theme="dark"] header button[class*="bg-black"]:not([data-mobile-menu] 
   color:            var(--color-black);
 }
 
+/* ─── Home: túnel tipográfico de apertura ─────────────────── */
+.tunnel-stage {
+  perspective:        62vh;
+  perspective-origin: 50% 50%;
+}
+
+.tunnel-room {
+  --tunnel-depth:  170vh;
+  position:        absolute;
+  inset:           0;
+  transform-style: preserve-3d;
+  transform:       translateZ(calc(var(--tunnel-progress, 0) * var(--tunnel-depth)));
+  will-change:     transform;
+}
+
+.tunnel-end {
+  position:         absolute;
+  inset:            0;
+  transform:        translateZ(calc(var(--tunnel-depth) * -1));
+  background-color: var(--color-black);
+}
+
+.tunnel-wall {
+  position:            absolute;
+  overflow:            hidden;
+  background-color:    var(--color-black);
+  color:               var(--color-off-white);
+  font-weight:         700;
+  letter-spacing:      -0.05em;
+  line-height:         0.8;
+  white-space:         nowrap;
+  backface-visibility: hidden;
+}
+
+.tunnel-wall-top,
+.tunnel-wall-bottom {
+  left:      0;
+  width:     100vw;
+  height:    var(--tunnel-depth);
+  font-size: 44vw;
+}
+
+.tunnel-wall-left,
+.tunnel-wall-right {
+  top:       0;
+  width:     var(--tunnel-depth);
+  height:    100vh;
+  font-size: 54vh;
+}
+
+.tunnel-wall-top    { top: 0;    transform-origin: top center;    transform: rotateX(-90deg); }
+.tunnel-wall-bottom { bottom: 0; transform-origin: bottom center; transform: rotateX(90deg); }
+.tunnel-wall-left   { left: 0;   transform-origin: left center;   transform: rotateY(90deg); }
+.tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
+
+.tunnel-row {
+  display:   block;
+  animation: tunnel-drift 26s linear infinite;
+}
+
+.tunnel-row-reverse {
+  animation-direction: reverse;
+  animation-duration:  34s;
+}
+
+@keyframes tunnel-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {
   -ms-overflow-style: none;

@@ -35,6 +35,7 @@ export const WORK_DETAIL_QUERY = groq`
     title,
     date,
     heroVideoUrl,
+    caseVideoUrl,
     portadaUrl,
     racionalImageUrl,
     racionalText,

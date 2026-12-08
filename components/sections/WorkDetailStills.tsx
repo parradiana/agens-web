@@ -1,6 +1,5 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { ImageWithSkeleton } from '@/components/ui/ImageWithSkeleton';
@@ -14,16 +13,9 @@ export function WorkDetailStills({
   stillsUrls,
   brand,
 }: WorkDetailStillsProps) {
-  const t = useTranslations('WorkDetailPage');
-
   return (
     <section className="pt-10 lg:pt-[50px]">
       <Container className="flex flex-col gap-6 lg:gap-[25px]">
-
-        {/* Section title */}
-        <h2 className="font-sans text-[18px] font-normal uppercase text-black md:text-[20px] lg:text-[25px]">
-          {t('stills')}
-        </h2>
 
         {/* Horizontal scroll */}
         <motion.div
@@ -41,13 +33,13 @@ export function WorkDetailStills({
               fill
               className="object-cover"
               sizes="(max-width: 768px) 280px, (max-width: 1024px) 350px, 392px"
-              wrapperClassName="relative aspect-[392/254] w-[280px] shrink-0 snap-start md:w-[350px] lg:w-[392px]"
+              wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] aspect-[392/254] w-[280px] shrink-0 snap-start md:w-[350px] lg:w-[392px]"
             />
           ))}
         </motion.div>
 
         {/* Divider */}
-        <hr className="mt-6 border-t border-black lg:mt-10" />
+        <hr className="mt-6 border-t border-off-white/25 lg:mt-10" />
 
       </Container>
     </section>

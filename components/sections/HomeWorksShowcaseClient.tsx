@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
+import Image, { getImageProps } from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { RotateHint } from '@/components/ui/RotateHint';
@@ -9,6 +10,9 @@ import { usePortraitPhone } from '@/lib/use-portrait-phone';
 import type { FeaturedWork } from '@/lib/sanity/types';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
+
+// Ancho que ocupa el cuadro, para pedir la portada en el tamaño justo
+const POSTER_SIZES = '(max-width: 768px) 100vw, 90vw';
 
 type Direction = 1 | -1;
 
@@ -58,6 +62,8 @@ export function HomeWorksShowcaseClient({ works }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const inView = useInView(sectionRef, { amount: 0.35 });
+  // El video recién se pide cuando la vitrina está por entrar, para no competir con el reel del túnel
+  const nearView = useInView(sectionRef, { once: true, margin: '0px 0px 800px 0px' });
   const isPortrait = usePortraitPhone();
 
   const [slide, setSlide] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
@@ -102,7 +108,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
       return;
     }
     video.play().catch(() => {});
-  }, [inView, paused, slide.index]);
+  }, [inView, paused, slide.index, nearView]);
 
   useEffect(() => {
     if (!inView) {
@@ -127,7 +133,11 @@ export function HomeWorksShowcaseClient({ works }: Props) {
     [slide.index + 1, slide.index - 1].forEach((neighbor) => {
       const poster = works[(neighbor + total) % total].portadaUrl;
       if (poster) {
-        new window.Image().src = poster;
+        const { props } = getImageProps({ src: poster, alt: '', fill: true, sizes: POSTER_SIZES });
+        const image = new window.Image();
+        image.sizes = props.sizes ?? '';
+        image.srcset = props.srcSet ?? '';
+        image.src = props.src;
       }
     });
   }, [slide.index, works, total]);
@@ -212,11 +222,14 @@ export function HomeWorksShowcaseClient({ works }: Props) {
             transition={{ duration: 0.5, ease: EASE }}
             className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-[clamp(14px,1.6vw,28px)] bg-[#0d0d0d] md:aspect-[16/8.2] md:max-h-[54vh] landscape:aspect-[16/8.2] landscape:max-h-[70vh] md:landscape:max-h-[54vh]"
           >
-            {work.heroVideoUrl ? (
+            {work.portadaUrl && (
+              <Image src={work.portadaUrl} alt="" fill sizes={POSTER_SIZES} className="object-cover" />
+            )}
+
+            {work.heroVideoUrl && nearView && (
               <video
                 ref={videoRef}
                 src={work.heroVideoUrl}
-                poster={work.portadaUrl}
                 autoPlay
                 muted={muted}
                 loop
@@ -224,11 +237,6 @@ export function HomeWorksShowcaseClient({ works }: Props) {
                 preload="auto"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-            ) : (
-              work.portadaUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={work.portadaUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              )
             )}
 
             {work.heroVideoUrl && !reelStarted && !showRotate && (

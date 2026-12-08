@@ -70,28 +70,47 @@
       "heading": "Ideas that also win",
       "items": {
         "diente": {
-          "festival": "Diente 2026",
-          "prize": "Diente",
-          "category": "Top prize · General",
+          "prize": "Grand Prix",
+          "category": "General",
           "campaign": "Realfluencers"
         },
         "effieGold": {
-          "festival": "Effie Argentina 2026",
           "prize": "Effie Gold",
           "category": "Influencer Marketing",
           "campaign": "Las 4 puertas hacia el orden interior"
         },
         "effieSilver": {
-          "festival": "Effie Argentina 2026",
           "prize": "Effie Silver",
           "category": "Furniture & appliances",
           "campaign": "Winter Victims"
         },
         "effieBronze": {
-          "festival": "Effie Argentina 2026",
           "prize": "Effie Bronze",
           "category": "Transport, travel & tourism",
           "campaign": "El viaje de Macaya"
+        }
+      },
+      "scroll": "Scroll",
+      "medals": {
+        "gp": "GP",
+        "gold": "Gold",
+        "silver": "Silver",
+        "bronze": "Bronze"
+      },
+      "festivals": {
+        "diente": {
+          "name": "Diente",
+          "edition": "Diente 2026",
+          "total": "17 awards",
+          "detail": "1 GP · 5 Gold · 5 Silver · 6 Bronze",
+          "extra": "#3 agency ranking"
+        },
+        "effie": {
+          "name": "Effie",
+          "edition": "Effie Argentina 2026",
+          "total": "Shortlist x8",
+          "detail": "Gold · Silver · Bronze",
+          "extra": "5 campaigns"
         }
       }
     }

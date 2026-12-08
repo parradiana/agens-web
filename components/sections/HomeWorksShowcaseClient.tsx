@@ -6,14 +6,15 @@ import Image, { getImageProps } from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ReelPlayer } from '@/components/ui/ReelPlayer';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { enterLandscapeFullscreen, exitLandscapeFullscreen } from '@/lib/landscape-fullscreen';
 import { usePortraitPhone } from '@/lib/use-portrait-phone';
 import type { FeaturedWork } from '@/lib/sanity/types';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
-// Ancho que ocupa el cuadro, para pedir la portada en el tamaño justo
-const POSTER_SIZES = '(max-width: 768px) 100vw, 90vw';
+// Las portadas son banners 10:3 y el cuadro las recorta: se piden más anchas para que no se pixelen
+const POSTER_SIZES = '(max-width: 768px) 260vw, 150vw';
 
 type Direction = 1 | -1;
 
@@ -172,161 +173,163 @@ export function HomeWorksShowcaseClient({ works }: Props) {
       aria-roledescription="carousel"
       aria-label={t('selectedWorks')}
     >
-      <div className="mb-[2vh] flex items-baseline justify-between font-sans text-[12px] uppercase md:text-[clamp(12px,1.1vw,17px)]">
-        <span>{t('selectedWorks')}</span>
-        <span className="tabular-nums" aria-live="polite">
-          <b className="text-[clamp(30px,4vw,64px)] font-bold tracking-[-0.05em] text-[var(--accent)] transition-colors duration-500">
-            {pad(slide.index + 1)}
-          </b>{' '}
-          <span className="opacity-55">/ {pad(total)}</span>
-        </span>
-      </div>
-
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-x-[6%] inset-y-[8%] rounded-full bg-[var(--accent)] opacity-50 blur-[110px] transition-colors duration-700"
-          aria-hidden="true"
-        />
-
-        <button
-          type="button"
-          onClick={() => goTo(slide.index - 1, -1)}
-          aria-label={t('prevWork')}
-          className="absolute left-[6px] top-1/2 z-[6] grid aspect-square w-[clamp(40px,3.6vw,58px)] -translate-y-1/2 cursor-pointer place-items-center rounded-full border-[1.5px] border-off-white bg-black/55 transition duration-300 hover:scale-105 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black md:-left-[22px]"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          onClick={() => goTo(slide.index + 1, 1)}
-          aria-label={t('nextWork')}
-          className="absolute right-[6px] top-1/2 z-[6] grid aspect-square w-[clamp(40px,3.6vw,58px)] -translate-y-1/2 cursor-pointer place-items-center rounded-full border-[1.5px] border-off-white bg-black/55 transition duration-300 hover:scale-105 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black md:-right-[22px]"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-
-        <AnimatePresence mode="wait" initial={false} custom={slide.direction}>
-          <motion.div
-            key={work.slug}
-            custom={slide.direction}
-            variants={reduceMotion ? fadeVariants : frameVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.5, ease: EASE }}
-            className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-[clamp(14px,1.6vw,28px)] bg-[#0d0d0d] md:aspect-[16/8.2] md:max-h-[54vh] landscape:aspect-[16/8.2] landscape:max-h-[70vh] md:landscape:max-h-[54vh]"
-          >
-            {work.portadaUrl && (
-              <Image src={work.portadaUrl} alt="" fill sizes={POSTER_SIZES} className="object-cover" />
-            )}
-
-            {work.heroVideoUrl && nearView && (
-              <video
-                ref={videoRef}
-                src={work.heroVideoUrl}
-                autoPlay
-                muted={muted}
-                loop
-                playsInline
-                preload="auto"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            )}
-
-            {work.heroVideoUrl && (
-              <button
-                type="button"
-                onClick={playReel}
-                className="absolute left-1/2 top-1/2 z-[5] flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-3 rounded-full bg-black/60 px-[30px] py-4 font-sans text-[clamp(15px,1.5vw,22px)] text-white backdrop-blur-[14px] transition duration-300 hover:scale-105 hover:bg-[var(--accent)] hover:text-black"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M7 4v16l13-8L7 4z" />
-                </svg>
-                {t('playReel')}
-              </button>
-            )}
-
-            {work.heroVideoUrl && (
-              <div className="absolute right-3 top-3 z-[4] flex gap-2 md:right-[18px] md:top-[18px]">
-                <button
-                  type="button"
-                  onClick={() => setPaused((current) => !current)}
-                  className="cursor-pointer rounded-full border-[1.5px] border-off-white/80 bg-black/45 px-[18px] py-[9px] font-sans text-[13px] font-medium tracking-[-0.01em] text-off-white backdrop-blur-[6px] transition duration-300 hover:scale-105"
-                >
-                  {paused ? t('playVideo') : t('pauseVideo')}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleSound}
-                  className="cursor-pointer rounded-full bg-off-white px-[18px] py-[9px] font-sans text-[13px] font-medium tracking-[-0.01em] text-black transition duration-300 hover:scale-105 hover:bg-[var(--accent)]"
-                >
-                  {muted ? t('soundOn') : t('soundOff')}
-                </button>
-              </div>
-            )}
-
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="pointer-events-none relative z-[5] mt-[clamp(-90px,-6.2vw,-34px)]">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={work.slug}
-            variants={reduceMotion ? fadeVariants : brandVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.45, ease: EASE }}
-            className="whitespace-nowrap font-sans font-bold uppercase leading-[0.82] tracking-[-0.06em] text-[var(--accent)]"
-            style={{ fontSize: brandSize }}
-          >
-            {work.brand}
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="pointer-events-auto mt-[2.2vh] flex items-end justify-between gap-5">
-          <div>
-            <h3 className="font-sans text-[clamp(18px,2.2vw,36px)] font-normal tracking-[-0.02em]">{title}</h3>
-            {work.date && (
-              <small className="mt-1.5 block font-sans text-[clamp(11px,1vw,15px)] uppercase opacity-60">
-                {work.date}
-              </small>
-            )}
-          </div>
-          <Link
-            href={{ pathname: '/trabajos/[id]', params: { id: work.slug } }}
-            className="whitespace-nowrap border-b-[1.5px] border-current pb-[3px] font-sans text-[clamp(12px,1.1vw,17px)] uppercase transition-opacity hover:opacity-60"
-          >
-            {t('viewProject')} →
-          </Link>
+      <ScrollReveal offsetY={140} scaleFrom={0.93} offset={['start 1', 'start 0.35']}>
+        <div className="mb-[2vh] flex items-baseline justify-between font-sans text-[12px] uppercase md:text-[clamp(12px,1.1vw,17px)]">
+          <span>{t('selectedWorks')}</span>
+          <span className="tabular-nums" aria-live="polite">
+            <b className="text-[clamp(30px,4vw,64px)] font-bold tracking-[-0.05em] text-[var(--accent)] transition-colors duration-500">
+              {pad(slide.index + 1)}
+            </b>{' '}
+            <span className="opacity-55">/ {pad(total)}</span>
+          </span>
         </div>
-      </div>
 
-      <div className="mt-[2.5vh] flex gap-1.5">
-        {works.map((item, i) => (
+        <div className="relative">
+          <div
+            className="pointer-events-none absolute inset-x-[6%] inset-y-[8%] rounded-full bg-[var(--accent)] opacity-50 blur-[110px] transition-colors duration-700"
+            aria-hidden="true"
+          />
+
           <button
-            key={item.slug}
             type="button"
-            onClick={() => goTo(i, i > slide.index ? 1 : -1)}
-            aria-label={t('goToWork', { number: i + 1, brand: item.brand })}
-            aria-current={i === slide.index}
-            className="group relative h-4 flex-1 cursor-pointer"
+            onClick={() => goTo(slide.index - 1, -1)}
+            aria-label={t('prevWork')}
+            className="absolute left-[6px] top-1/2 z-[6] grid aspect-square w-[clamp(40px,3.6vw,58px)] -translate-y-1/2 cursor-pointer place-items-center rounded-full border-[1.5px] border-off-white bg-black/55 transition duration-300 hover:scale-105 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black md:-left-[22px]"
           >
-            <span
-              className={
-                i === slide.index
-                  ? 'absolute inset-x-0 top-[6px] h-1 bg-[var(--accent)] transition-all duration-300'
-                  : 'absolute inset-x-0 top-[7px] h-0.5 bg-off-white opacity-25 transition-all duration-300 group-hover:opacity-60'
-              }
-            />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
           </button>
-        ))}
-      </div>
+          <button
+            type="button"
+            onClick={() => goTo(slide.index + 1, 1)}
+            aria-label={t('nextWork')}
+            className="absolute right-[6px] top-1/2 z-[6] grid aspect-square w-[clamp(40px,3.6vw,58px)] -translate-y-1/2 cursor-pointer place-items-center rounded-full border-[1.5px] border-off-white bg-black/55 transition duration-300 hover:scale-105 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black md:-right-[22px]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <AnimatePresence mode="wait" initial={false} custom={slide.direction}>
+            <motion.div
+              key={work.slug}
+              custom={slide.direction}
+              variants={reduceMotion ? fadeVariants : frameVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.5, ease: EASE }}
+              className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-[clamp(14px,1.6vw,28px)] bg-[#0d0d0d] md:aspect-[16/8.2] md:max-h-[54vh] landscape:aspect-[16/8.2] landscape:max-h-[70vh] md:landscape:max-h-[54vh]"
+            >
+              {work.portadaUrl && (
+                <Image src={work.portadaUrl} alt="" fill sizes={POSTER_SIZES} className="object-cover" />
+              )}
+
+              {work.heroVideoUrl && nearView && (
+                <video
+                  ref={videoRef}
+                  src={work.heroVideoUrl}
+                  autoPlay
+                  muted={muted}
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+
+              {work.heroVideoUrl && (
+                <button
+                  type="button"
+                  onClick={playReel}
+                  className="absolute left-1/2 top-1/2 z-[5] flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-3 rounded-full bg-black/60 px-[30px] py-4 font-sans text-[clamp(15px,1.5vw,22px)] text-white backdrop-blur-[14px] transition duration-300 hover:scale-105 hover:bg-[var(--accent)] hover:text-black"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4v16l13-8L7 4z" />
+                  </svg>
+                  {t('playReel')}
+                </button>
+              )}
+
+              {work.heroVideoUrl && (
+                <div className="absolute right-3 top-3 z-[4] flex gap-2 md:right-[18px] md:top-[18px]">
+                  <button
+                    type="button"
+                    onClick={() => setPaused((current) => !current)}
+                    className="cursor-pointer rounded-full border-[1.5px] border-off-white/80 bg-black/45 px-[18px] py-[9px] font-sans text-[13px] font-medium tracking-[-0.01em] text-off-white backdrop-blur-[6px] transition duration-300 hover:scale-105"
+                  >
+                    {paused ? t('playVideo') : t('pauseVideo')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    className="cursor-pointer rounded-full bg-off-white px-[18px] py-[9px] font-sans text-[13px] font-medium tracking-[-0.01em] text-black transition duration-300 hover:scale-105 hover:bg-[var(--accent)]"
+                  >
+                    {muted ? t('soundOn') : t('soundOff')}
+                  </button>
+                </div>
+              )}
+
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="pointer-events-none relative z-[5] mt-[clamp(-90px,-6.2vw,-34px)]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={work.slug}
+              variants={reduceMotion ? fadeVariants : brandVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: EASE }}
+              className="whitespace-nowrap font-sans font-bold uppercase leading-[0.82] tracking-[-0.06em] text-[var(--accent)]"
+              style={{ fontSize: brandSize }}
+            >
+              {work.brand}
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="pointer-events-auto mt-[2.2vh] flex items-end justify-between gap-5">
+            <div>
+              <h3 className="font-sans text-[clamp(18px,2.2vw,36px)] font-normal tracking-[-0.02em]">{title}</h3>
+              {work.date && (
+                <small className="mt-1.5 block font-sans text-[clamp(11px,1vw,15px)] uppercase opacity-60">
+                  {work.date}
+                </small>
+              )}
+            </div>
+            <Link
+              href={{ pathname: '/trabajos/[id]', params: { id: work.slug } }}
+              className="whitespace-nowrap border-b-[1.5px] border-current pb-[3px] font-sans text-[clamp(12px,1.1vw,17px)] uppercase transition-opacity hover:opacity-60"
+            >
+              {t('viewProject')} →
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-[2.5vh] flex gap-1.5">
+          {works.map((item, i) => (
+            <button
+              key={item.slug}
+              type="button"
+              onClick={() => goTo(i, i > slide.index ? 1 : -1)}
+              aria-label={t('goToWork', { number: i + 1, brand: item.brand })}
+              aria-current={i === slide.index}
+              className="group relative h-4 flex-1 cursor-pointer"
+            >
+              <span
+                className={
+                  i === slide.index
+                    ? 'absolute inset-x-0 top-[6px] h-1 bg-[var(--accent)] transition-all duration-300'
+                    : 'absolute inset-x-0 top-[7px] h-0.5 bg-off-white opacity-25 transition-all duration-300 group-hover:opacity-60'
+                }
+              />
+            </button>
+          ))}
+        </div>
+      </ScrollReveal>
       {reelOpen && work.heroVideoUrl && (
         <ReelPlayer src={work.heroVideoUrl} poster={work.portadaUrl} title={`${work.brand} — ${title}`} onClose={closeReel} />
       )}

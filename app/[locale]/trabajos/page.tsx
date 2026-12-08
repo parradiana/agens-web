@@ -31,23 +31,14 @@ export default async function TrabajosPage({ params }: Props) {
     revalidate: 60,
   }).catch(() => [] as WorkListItem[]);
 
-  const [headStart, headAccent = '', headEnd = ''] = t('heading').split('_');
-
   return (
     <>
       <DarkTheme />
       <section className="bg-black px-4 pb-[12vh] pt-[6vh] text-off-white md:px-[50px]">
-        <div className="mb-[7vh] flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="mb-[2vh] font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
-              {t('label')}
-            </p>
-            <h1 className="font-sans text-[clamp(44px,9vw,180px)] font-bold uppercase leading-[0.84] tracking-[-0.06em]">
-              {headStart}
-              <span className="font-extralight text-red">{headAccent}</span>
-              {headEnd}
-            </h1>
-          </div>
+        <div className="mb-[7vh] flex items-end justify-between gap-6 border-b border-off-white/25 pb-[2.4vh]">
+          <h1 className="font-sans text-[clamp(44px,9vw,180px)] font-bold uppercase leading-[0.84] tracking-[-0.06em]">
+            {t('heading')}
+          </h1>
           <p className="font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
             {t('count', { count: works.length })}
           </p>

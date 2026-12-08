@@ -23,6 +23,8 @@ export interface Festival {
   cover?: string;
   logo: string;
   logoBrand: string;
+  /** Trofeo del festival dibujado en línea, si lo tenemos */
+  icon?: string;
   campaigns: AwardedCampaign[];
 }
 
@@ -30,9 +32,11 @@ export interface Festival {
 export const FESTIVALS: Festival[] = [
   {
     key: 'diente',
+    icon: '/awards/premio-diente.svg',
     name: 'Diente',
     edition: 'Diente 2026',
     ranking: 3,
+    cover: bucketUrl('philco-re%40alfluencer/portada-premios-philco-re%40alfluencer.webp'),
     logo: bucketUrl('logos-clientes/client-philco.png'),
     logoBrand: 'Philco',
     campaigns: [
@@ -47,6 +51,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     key: 'effie',
+    icon: '/awards/premio-effie.svg',
     name: 'Effie',
     edition: 'Effie Argentina 2026',
     cover: bucketUrl('philco-heladera/portada-philco-heladera.webp'),
@@ -60,6 +65,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     key: 'echo',
+    icon: '/awards/premio-echo.svg',
     name: 'Echo',
     edition: 'ECHO Awards LATAM',
     cover: bucketUrl('cabify-macaya/portada-cabify-macaya.webp'),

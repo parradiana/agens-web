@@ -77,7 +77,8 @@
       },
       "total": "{count, plural, one {# premio} other {# premios}}",
       "ranking": "#{position} en el ranking de agencias",
-      "highlight": "Campaña destacada"
+      "highlight": "Campaña destacada",
+      "viewAll": "Ver todos los premios"
     }
   },
   "RotateHint": {
@@ -90,8 +91,7 @@
     "filters": {
       "all": "Todos"
     },
-    "label": "[trabajos]",
-    "heading": "Todos los _trabajos_",
+    "heading": "Trabajos",
     "count": "{count, plural, one {# proyecto} other {# proyectos}}",
     "viewProject": "Ver proyecto"
   },

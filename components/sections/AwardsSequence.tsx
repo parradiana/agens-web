@@ -4,19 +4,11 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { AwardIcon } from '@/components/ui/AwardIcon';
 import { MedalTally, useMedalSummary } from '@/components/ui/MedalTally';
 import { FESTIVALS, MEDAL_ORDER, countMedals, festivalTotals, type Festival } from '@/lib/awards';
-import { useQueryVariant } from '@/lib/use-query-variant';
-import { HomeAwardsCards } from './HomeAwardsCards';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-
-/**
- * Versiones de la sección en evaluación; se eligen con `?premios=` en la dirección.
- * - slides (por defecto): sección fija que avanza con el scroll
- * - cards: una tarjeta por festival
- */
-const VARIANTS = ['slides', 'cards'] as const;
 
 function pad(value: number) {
   return String(value).padStart(2, '0');
@@ -48,6 +40,7 @@ function FestivalSummary({ festival }: { festival: Festival }) {
 
   return (
     <>
+      {festival.icon && <AwardIcon src={festival.icon} className="mb-[2.4vh] h-[clamp(72px,13vh,150px)] w-[clamp(72px,13vh,150px)]" />}
       <p className="border-b border-off-white/25 pb-3 font-sans text-[12px] uppercase text-off-white/55">
         {festival.edition}
       </p>
@@ -100,12 +93,11 @@ function FestivalDetails({ festival, index }: { festival: Festival; index: numbe
 }
 
 /**
- * Premios de la home. En escritorio la sección queda fija y el scroll pasa de un festival al siguiente,
+ * Premios en detalle (página Nosotros). En escritorio la sección queda fija y el scroll pasa de un festival al siguiente,
  * con su nombre gigante al pie. En celular (o con movimiento reducido) es una lista.
  */
-export function HomeAwards() {
+export function AwardsSequence() {
   const t = useTranslations('HomePage.awards');
-  const variant = useQueryVariant('premios', VARIANTS, 'slides');
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -114,10 +106,6 @@ export function HomeAwards() {
   useMotionValueEvent(scrollYProgress, 'change', (value) => {
     setActive(Math.min(FESTIVALS.length - 1, Math.max(0, Math.floor(value * FESTIVALS.length))));
   });
-
-  if (variant === 'cards') {
-    return <HomeAwardsCards />;
-  }
 
   const festival = FESTIVALS[active];
 
@@ -142,7 +130,7 @@ export function HomeAwards() {
             </p>
             <FestivalSummary festival={item} />
             <div className="my-[4vh] aspect-[4/3] overflow-hidden rounded-[clamp(14px,1.6vw,28px)] md:max-w-[640px]">
-              <FestivalFrame festival={item} sizes="(max-width: 768px) 100vw, 640px" />
+              <FestivalFrame festival={item} sizes="(max-width: 768px) 260vw, 1700px" />
             </div>
             <FestivalDetails festival={item} index={index} />
           </article>
@@ -198,7 +186,7 @@ export function HomeAwards() {
                       exit={{ opacity: 0.99 }}
                       transition={{ duration: 0.8, ease: EASE }}
                     >
-                      <FestivalFrame festival={festival} sizes="30vw" />
+                      <FestivalFrame festival={festival} sizes="170vw" />
                     </motion.div>
                   </AnimatePresence>
                 </div>

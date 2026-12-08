@@ -9,6 +9,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ContactModalProvider } from '@/lib/contact-modal-context';
 import { ContactModal } from '@/components/ui/ContactModal';
 import { ScrollToTop } from '@/components/ui/ScrollToTop';
+import { SmoothScroll } from '@/components/ui/SmoothScroll';
 import '../globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -60,6 +61,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <ContactModalProvider>
             <Header />
             <ScrollToTop />
+            <SmoothScroll />
             <main className="flex-1 pt-[129px]">{children}</main>
             <Footer />
             <ContactModal />

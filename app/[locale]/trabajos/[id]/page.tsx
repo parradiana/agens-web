@@ -37,9 +37,9 @@ async function resolveCaseVideoUrl(work: WorkDetail): Promise<string | undefined
   const candidate = work.heroVideoUrl.replace('/hero-', '/caso-');
   const response = await fetch(candidate, {
     method: 'HEAD',
-    next: { revalidate: 300 },
-    // El bucket a veces demora: la página no espera más que esto por un video opcional
-    signal: AbortSignal.timeout(4000),
+    next: { revalidate: 3600 },
+    // Desde el servidor el bucket suele tardar unos 6 s en contestar: el tope sólo corta una espera sin fin
+    signal: AbortSignal.timeout(20000),
   }).catch(() => null);
 
   return response?.ok ? candidate : undefined;

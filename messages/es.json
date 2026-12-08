@@ -68,51 +68,16 @@
     "awards": {
       "label": "[premios 2026]",
       "heading": "Ideas que también ganan",
-      "items": {
-        "diente": {
-          "prize": "Grand Prix",
-          "category": "General",
-          "campaign": "Realfluencers"
-        },
-        "effieGold": {
-          "prize": "Effie Oro",
-          "category": "Influencer Marketing",
-          "campaign": "Las 4 puertas hacia el orden interior"
-        },
-        "effieSilver": {
-          "prize": "Effie Plata",
-          "category": "Muebles y electrodomésticos",
-          "campaign": "Winter Victims"
-        },
-        "effieBronze": {
-          "prize": "Effie Bronce",
-          "category": "Transporte, viajes y turismo",
-          "campaign": "El viaje de Macaya"
-        }
-      },
       "scroll": "Scroll",
       "medals": {
-        "gp": "GP",
+        "gp": "Grand Prix",
         "gold": "Oro",
         "silver": "Plata",
         "bronze": "Bronce"
       },
-      "festivals": {
-        "diente": {
-          "name": "Diente",
-          "edition": "Diente 2026",
-          "total": "17 premios",
-          "detail": "1 GP · 5 Oro · 5 Plata · 6 Bronce",
-          "extra": "#3 ranking agencias"
-        },
-        "effie": {
-          "name": "Effie",
-          "edition": "Effie Argentina 2026",
-          "total": "Shortlist x8",
-          "detail": "Oro · Plata · Bronce",
-          "extra": "5 campañas"
-        }
-      }
+      "total": "{count, plural, one {# premio} other {# premios}}",
+      "ranking": "#{position} en el ranking de agencias",
+      "highlight": "Campaña destacada"
     }
   },
   "RotateHint": {

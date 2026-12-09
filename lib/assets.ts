@@ -1,16 +1,43 @@
 /**
- * Centralized asset URLs for the OCI S3-compatible bucket.
+ * Direcciones de los assets del sitio.
  *
- * Work/portfolio assets are also listed here as a reference manifest,
- * but will be loaded via Sanity CMS in production.
+ * Los archivos viven en Vercel Blob (almacén `agens-assets`), con las mismas rutas que tenían
+ * en el bucket de Oracle. Los trabajos se cargan desde Sanity; la lista de más abajo queda como referencia.
  */
 
-const BUCKET_BASE =
+const ASSETS_BASE = 'https://whapsdmli95pyjfe.public.blob.vercel-storage.com/assets';
+
+/** Dirección anterior de los assets: los links cargados en Sanity todavía pueden apuntar acá. */
+const LEGACY_BUCKET_BASE =
   'https://grilv9at0nnk.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/AGENS-WEBSITE-ASSETS/assets';
 
-/** Build a full bucket URL from a path relative to assets/ */
+/** Arma la dirección completa de un archivo a partir de su ruta dentro de assets/ */
 export function bucketUrl(path: string): string {
-  return `${BUCKET_BASE}/${path}`;
+  return `${ASSETS_BASE}/${path}`;
+}
+
+/** Convierte un link del bucket anterior en el del mismo archivo en Vercel Blob. */
+export function toAssetUrl(url: string): string {
+  if (url.startsWith(LEGACY_BUCKET_BASE)) {
+    return ASSETS_BASE + url.slice(LEGACY_BUCKET_BASE.length);
+  }
+  return url;
+}
+
+/** Aplica `toAssetUrl` a todos los textos de una respuesta de Sanity, sin importar su forma. */
+export function withAssetUrls<T>(value: T): T {
+  if (typeof value === 'string') {
+    return toAssetUrl(value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => withAssetUrls(item)) as T;
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withAssetUrls(item)]),
+    ) as T;
+  }
+  return value;
 }
 
 /* ── Home ──────────────────────────────────────────────────────── */

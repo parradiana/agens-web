@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { QueryParams } from 'next-sanity';
+import { withAssetUrls } from '@/lib/assets';
 import { client } from './client';
 
 export async function sanityFetch<QueryResponse>({
@@ -17,10 +18,12 @@ export async function sanityFetch<QueryResponse>({
   if (!client) {
     return [] as unknown as QueryResponse;
   }
-  return client.fetch<QueryResponse>(query, params, {
+  const response = await client.fetch<QueryResponse>(query, params, {
     next: {
       revalidate: tags.length ? false : revalidate,
       tags,
     },
   });
+  // Los links guardados en Sanity pueden apuntar al bucket anterior: se sirven desde Vercel Blob
+  return withAssetUrls(response);
 }

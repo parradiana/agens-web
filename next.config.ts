@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'whapsdmli95pyjfe.public.blob.vercel-storage.com',
+      },
+      {
+        protocol: 'https',
         hostname:
           'grilv9at0nnk.compat.objectstorage.sa-saopaulo-1.oraclecloud.com',
       },

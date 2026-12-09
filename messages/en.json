@@ -50,16 +50,54 @@
     "viewMore": "View more",
     "cta": "Get in Touch",
     "clientsTitle": "[clients]",
-    "clientsAriaLabel": "Our client logos"
+    "clientsAriaLabel": "Our client logos",
+    "clientsHeadline": "Brands that _trust us_",
+    "clientsLead": "Brands that choose us to create ideas that don't go unnoticed.",
+    "prevWork": "Previous work",
+    "nextWork": "Next work",
+    "goToWork": "Go to work {number}: {brand}",
+    "playReel": "Play reel",
+    "closeReel": "Close video",
+    "playVideo": "Play",
+    "pauseVideo": "Pause",
+    "soundOn": "Sound on",
+    "soundOff": "Mute",
+    "viewProject": "View project",
+    "manifestoLabel": "//who we are",
+    "manifesto": "To create *ideas* _that_ *transcend* formats _and_ stand _the_ test _of_ *time*",
+    "awards": {
+      "label": "[2026 awards]",
+      "heading": "Ideas that also win",
+      "scroll": "Scroll",
+      "medals": {
+        "gp": "Grand Prix",
+        "gold": "Gold",
+        "silver": "Silver",
+        "bronze": "Bronze"
+      },
+      "total": "{count, plural, one {# award} other {# awards}}",
+      "ranking": "#{position} in the agency ranking",
+      "highlight": "Featured campaign",
+      "viewAll": "See all the awards"
+    }
+  },
+  "RotateHint": {
+    "label": "Rotate your phone to see it in full",
+    "skip": "Watch anyway"
   },
   "WorksPage": {
     "viewMore": "View more",
     "empty": "No works found.",
     "filters": {
       "all": "All"
-    }
+    },
+    "heading": "Work",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "viewProject": "View project"
   },
   "WorkDetailPage": {
+    "case": "Case video",
+    "playCase": "Watch the case",
     "section": "Work",
     "development": "Execution",
     "rationale": "Rationale",
@@ -81,6 +119,9 @@
     "ourStoryTitle": "Our Story",
     "ourStoryParagraph1": "In 2025, Agens was born with the support of the Newsan Group, bringing together people from different disciplines to create a different kind of space where creativity is the heart of the business.",
     "ourStoryParagraph2": "Today, the agency works with both Newsan Group clients and external clients.",
+    "capabilitiesHeadline": "We are an agency with end-to-end capabilities.",
+    "capabilitiesLead": "We deliver solutions at the speed of culture.",
+    "capabilitiesList": "Strategy, creativity, design, web design, production, AI production, social media and UGC",
     "cta": "Get in Touch"
   },
   "ContactPage": {

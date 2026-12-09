@@ -6,6 +6,7 @@
   --color-off-white: #F3F3F3;
   --color-white:     #FFFFFF;
   --color-gray:      #D9D9D9;
+  --color-red:       #D4170A;
 
   /* ─── Tipografía ──────────────────────────────────────── */
   --font-sans:       'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -38,6 +39,182 @@ header[data-hero="true"] button[class*="border-black"]:not([data-mobile-menu] *)
   color: var(--color-white);
 }
 
+/* ─── Tema oscuro (rediseño): lo activa <DarkTheme /> por página ─── */
+body:is([data-theme="dark"], :has([data-dark-page])) {
+  background-color: var(--color-black);
+  color:            var(--color-off-white);
+}
+
+body:is([data-theme="dark"], :has([data-dark-page])) ::selection {
+  background-color: var(--color-off-white);
+  color:            var(--color-black);
+}
+
+/* Header transparente que difumina lo que pasa por debajo */
+body:is([data-theme="dark"], :has([data-dark-page])) header.fixed {
+  background-color: transparent;
+  color:            var(--color-white);
+}
+
+body:is([data-theme="dark"], :has([data-dark-page])) header.fixed::before {
+  content:        '';
+  position:       absolute;
+  inset:          0 0 -34px 0;
+  z-index:        -1;
+  pointer-events: none;
+  /* El negro se funde hacia abajo: lo que pasa por debajo se apaga de a poco, sin un corte */
+  background:     linear-gradient(to bottom, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.8) 45%, rgb(0 0 0 / 0) 100%);
+  -webkit-backdrop-filter: blur(22px) brightness(0.55);
+  backdrop-filter:         blur(22px) brightness(0.55);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image:         linear-gradient(#000 45%, transparent);
+}
+
+/* Header más bajo y con marca y menú más chicos en las páginas con tema oscuro */
+@media (min-width: 768px) {
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div {
+    padding-top:    36px;
+    padding-bottom: 26px;
+  }
+
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div > a svg {
+    height: 30px;
+  }
+
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed nav a,
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed nav button,
+  body:is([data-theme="dark"], :has([data-dark-page])) header.fixed > div > div > div button {
+    font-size: 17px;
+  }
+}
+
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="border-black"] {
+  border-color: var(--color-white);
+  color:        var(--color-white);
+}
+
+body:is([data-theme="dark"], :has([data-dark-page])) header button[class*="bg-black"] {
+  background-color: var(--color-white);
+  color:            var(--color-black);
+}
+
+/* ─── Home: túnel tipográfico de apertura ─────────────────── */
+.tunnel-stage {
+  perspective:        70vh;
+  perspective-origin: 50% 50%;
+}
+
+.tunnel-room {
+  --tunnel-depth:  130vh;
+  position:        absolute;
+  inset:           0;
+  transform-style: preserve-3d;
+  transform:       translateZ(calc(var(--tunnel-progress, 0) * var(--tunnel-depth)));
+  will-change:     transform;
+}
+
+.tunnel-end {
+  position:         absolute;
+  inset:            0;
+  transform:        translateZ(calc(var(--tunnel-depth) * -1));
+  background-color: var(--color-black);
+}
+
+/* El reel no llega a los bordes: queda en un marco redondeado debajo del header.
+   Dentro del túnel ocupa todo el fondo (sin marco negro) y el margen aparece recién al llegar. */
+.tunnel-end,
+.tunnel-end-static {
+  --frame-top:  76px;
+  --frame-side: 12px;
+  padding: calc(var(--frame-top) * var(--tunnel-frame, 1)) calc(var(--frame-side) * var(--tunnel-frame, 1))
+    calc(var(--frame-side) * var(--tunnel-frame, 1));
+}
+
+/* Mismo radio que el visor de trabajos; --tunnel-radius-scale lo compensa mientras el reel está lejos */
+.tunnel-reel {
+  border-radius: calc(clamp(14px, 1.6vw, 28px) * var(--tunnel-radius-scale, 1));
+}
+
+@media (min-width: 768px) {
+  .tunnel-end,
+  .tunnel-end-static {
+    --frame-top:  100px;
+    --frame-side: 24px;
+  }
+}
+
+.tunnel-wall {
+  position:            absolute;
+  overflow:            hidden;
+  background-color:    var(--color-black);
+  color:               var(--color-red);
+  font-weight:         700;
+  letter-spacing:      -0.05em;
+  line-height:         0.8;
+  white-space:         nowrap;
+  backface-visibility: hidden;
+}
+
+.tunnel-wall-top,
+.tunnel-wall-bottom {
+  left:      0;
+  width:     100vw;
+  height:    var(--tunnel-depth);
+  font-size: 44vw;
+}
+
+.tunnel-wall-left,
+.tunnel-wall-right {
+  top:       0;
+  width:     var(--tunnel-depth);
+  height:    100vh;
+  font-size: 54vh;
+}
+
+.tunnel-wall-top    { top: 0;    transform-origin: top center;    transform: rotateX(-90deg); }
+.tunnel-wall-bottom { bottom: 0; transform-origin: bottom center; transform: rotateX(90deg); }
+.tunnel-wall-left   { left: 0;   transform-origin: left center;   transform: rotateY(90deg); }
+.tunnel-wall-right  { right: 0;  transform-origin: right center;  transform: rotateY(-90deg); }
+
+.tunnel-row {
+  display: block;
+}
+
+.tunnel-row-offset {
+  transform: translateX(-1.6em);
+}
+
+/* ─── Home: isotipo "A" de líneas y reel que crece hasta su marco ── */
+/* Mismo margen lateral y mismo radio que el visor de trabajos, así el reel y el visor quedan alineados */
+.letter-reel-frame {
+  position: absolute;
+  inset:    76px 16px 16px;
+}
+
+.letter-reel {
+  width:         100%;
+  height:        100%;
+  overflow:      hidden;
+  border-radius: calc(clamp(14px, 1.6vw, 28px) * var(--reel-radius-scale, 1));
+  will-change:   transform;
+}
+
+@media (min-width: 768px) {
+  .letter-reel-frame {
+    inset: 100px 50px 30px;
+  }
+}
+
+/* ─── Premios: trofeo en línea usado como máscara ─────────── */
+.award-icon {
+  mask-size:             contain;
+  mask-repeat:           no-repeat;
+  mask-position:         center;
+  -webkit-mask-size:     contain;
+  -webkit-mask-repeat:   no-repeat;
+  -webkit-mask-position: center;
+}
+
 /* ─── Utility: hide scrollbar ─────────────────────────────── */
 .scrollbar-hide {
   -ms-overflow-style: none;
@@ -53,4 +230,9 @@ header[data-hero="true"] button[class*="border-black"]:not([data-mobile-menu] *)
   .footer-clip {
     clip-path: polygon(0 17%, 75% 17%, 76.5% 0, 100% 0, 100% 100%, 0 100%);
   }
+}
+
+/* ─── Footer: la home (tema oscuro) trae su propio cierre ─── */
+body:is([data-theme="dark"], :has([data-dark-page])) .footer-clip {
+  display: none;
 }

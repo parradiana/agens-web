@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { DarkTheme } from '@/components/ui/DarkTheme';
+import { HomeFooter } from '@/components/sections/HomeFooter';
 import { PoliciesContent } from '@/components/sections/PoliciesContent';
 
 type Props = {
@@ -19,5 +21,11 @@ export default async function PoliticasPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <PoliciesContent />;
+  return (
+    <>
+      <DarkTheme />
+      <PoliciesContent />
+      <HomeFooter />
+    </>
+  );
 }

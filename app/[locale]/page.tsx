@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Hero } from '@/components/Hero';
-import { HomeSelectedWorks } from '@/components/sections/HomeSelectedWorks';
+import { HomeFooter } from '@/components/sections/HomeFooter';
+import { HomeAwardsCards } from '@/components/sections/HomeAwardsCards';
+import { HomeManifesto } from '@/components/sections/HomeManifesto';
+import { HomeIntroLetter } from '@/components/sections/HomeIntroLetter';
+import { HomeWorksShowcase } from '@/components/sections/HomeWorksShowcase';
 import { SectionClients } from '@/components/sections/SectionClients';
+import { DarkTheme } from '@/components/ui/DarkTheme';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,9 +26,13 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
-      <Hero />
-      <HomeSelectedWorks locale={locale} />
+      <DarkTheme />
+      <HomeIntroLetter />
+      <HomeWorksShowcase />
+      <HomeManifesto />
+      <HomeAwardsCards />
       <SectionClients />
+      <HomeFooter />
     </>
   );
 }

@@ -2,10 +2,13 @@ import { groq } from 'next-sanity'
 
 // Home - trabajos destacados para la grilla
 export const FEATURED_WORKS_QUERY = groq`
-  *[_type == "work" && featured == true] | order(_createdAt desc) {
+  *[_type == "work" && featured == true] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,
+    date,
+    accentColor,
+    heroVideoUrl,
     portadaUrl,
     previewUrl
   }
@@ -13,10 +16,12 @@ export const FEATURED_WORKS_QUERY = groq`
 
 // /works - listado completo
 export const ALL_WORKS_QUERY = groq`
-  *[_type == "work"] | order(_createdAt desc) {
+  *[_type == "work"] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,
+    date,
+    accentColor,
     portadaUrl,
     previewUrl
   }
@@ -30,6 +35,7 @@ export const WORK_DETAIL_QUERY = groq`
     title,
     date,
     heroVideoUrl,
+    caseVideoUrl,
     portadaUrl,
     racionalImageUrl,
     racionalText,
@@ -46,7 +52,7 @@ export const WORK_DETAIL_QUERY = groq`
 
 // Para el footer/nav del detalle: otros trabajos (excluyendo el actual)
 export const OTHER_WORKS_QUERY = groq`
-  *[_type == "work" && slug.current != $slug] | order(_createdAt desc) {
+  *[_type == "work" && slug.current != $slug] | order(coalesce(order, 9999) asc, _createdAt desc) {
     "slug": slug.current,
     brand,
     title,

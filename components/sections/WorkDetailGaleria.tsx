@@ -24,8 +24,8 @@ export function WorkDetailGaleria({
       <Container className="flex flex-col gap-6 lg:gap-[25px]">
 
         {/* Section title */}
-        <h2 className="font-sans text-[18px] font-normal uppercase text-black md:text-[20px] lg:text-[25px]">
-          {t('gallery')}
+        <h2 className="font-sans text-[12px] uppercase text-off-white/55 md:text-[clamp(12px,1.1vw,17px)]">
+          [{t('gallery')}]
         </h2>
 
         {hasFullLayout ? (
@@ -42,7 +42,7 @@ export function WorkDetailGaleria({
         )}
 
         {/* Divider */}
-        <hr className="mt-6 border-t border-black lg:mt-10" />
+        <hr className="mt-6 border-t border-off-white/25 lg:mt-10" />
 
       </Container>
     </section>
@@ -68,17 +68,17 @@ function FullGalleryLayout({
         <GalleryImage
           src={galeriaUrls[0]}
           alt={`${brand} gallery 1`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[667/582] lg:w-[42%] lg:shrink-0"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[667/582] lg:w-[42%] lg:shrink-0"
         />
         <GalleryImage
           src={galeriaUrls[1]}
           alt={`${brand} gallery 2`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[529/582] lg:w-[33%] lg:shrink-0"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[529/582] lg:w-[33%] lg:shrink-0"
         />
         <GalleryImage
           src={galeriaUrls[2]}
           alt={`${brand} gallery 3`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[392/582] lg:flex-1"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[392/582] lg:flex-1"
         />
       </div>
 
@@ -87,17 +87,17 @@ function FullGalleryLayout({
         <GalleryImage
           src={galeriaUrls[3]}
           alt={`${brand} gallery 4`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[392/582] lg:w-[25%] lg:shrink-0"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[392/582] lg:w-[25%] lg:shrink-0"
         />
         <GalleryImage
           src={galeriaUrls[4]}
           alt={`${brand} gallery 5`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[392/582] lg:w-[25%] lg:shrink-0"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[392/582] lg:w-[25%] lg:shrink-0"
         />
         <GalleryImage
           src={galeriaUrls[5]}
           alt={`${brand} gallery 6`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[804/582] lg:flex-1"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[804/582] lg:flex-1"
         />
       </div>
 
@@ -106,11 +106,11 @@ function FullGalleryLayout({
         <GalleryImage
           src={galeriaUrls[6]}
           alt={`${brand} gallery 7`}
-          wrapperClassName="relative w-full aspect-[4/3] lg:aspect-[1079/692] lg:w-[73%] lg:shrink-0"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3] lg:aspect-[1079/692] lg:w-[73%] lg:shrink-0"
         />
 
         {quote && (
-          <p className="font-secondary text-[20px] font-semibold text-black md:text-[24px] lg:flex-1 lg:pb-2 lg:text-[30px]">
+          <p className="font-secondary text-[20px] font-semibold text-off-white md:text-[24px] lg:flex-1 lg:pb-2 lg:text-[30px]">
             &ldquo;{quote}&rdquo;
           </p>
         )}
@@ -124,7 +124,7 @@ function FullGalleryLayout({
               key={url}
               src={url}
               alt={`${brand} gallery ${i + 8}`}
-              wrapperClassName="relative w-full aspect-[4/3]"
+              wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3]"
             />
           ))}
         </div>
@@ -154,7 +154,7 @@ function SimpleGalleryLayout({
           key={url}
           src={url}
           alt={`${brand} gallery ${i + 1}`}
-          wrapperClassName="relative w-full aspect-[4/3]"
+          wrapperClassName="relative rounded-[clamp(12px,1.3vw,22px)] w-full aspect-[4/3]"
         />
       ))}
     </motion.div>

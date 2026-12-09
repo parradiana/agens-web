@@ -52,6 +52,14 @@ export default defineType({
       type: 'number',
       description: 'Número menor = aparece primero. Se usa tanto en Home como en /works',
     }),
+    defineField({
+      name: 'accentColor',
+      title: 'Color de la marca',
+      type: 'string',
+      description: 'Color en formato hex, ej: #7145D6. Tiñe el nombre de la marca en la Home. Si queda vacío se usa el rojo Agens.',
+      validation: (Rule) =>
+        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex', invert: false }).error('Usá un color hex de 6 dígitos, ej: #7145D6'),
+    }),
 
     // ── Media (URLs del bucket externo) ──
     defineField({

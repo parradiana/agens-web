@@ -1,16 +1,43 @@
 /**
- * Centralized asset URLs for the OCI S3-compatible bucket.
+ * Direcciones de los assets del sitio.
  *
- * Work/portfolio assets are also listed here as a reference manifest,
- * but will be loaded via Sanity CMS in production.
+ * Los archivos viven en Vercel Blob (almacén `agens-assets`), con las mismas rutas que tenían
+ * en el bucket de Oracle. Los trabajos se cargan desde Sanity; la lista de más abajo queda como referencia.
  */
 
-const BUCKET_BASE =
+const ASSETS_BASE = 'https://whapsdmli95pyjfe.public.blob.vercel-storage.com/assets';
+
+/** Dirección anterior de los assets: los links cargados en Sanity todavía pueden apuntar acá. */
+const LEGACY_BUCKET_BASE =
   'https://grilv9at0nnk.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/AGENS-WEBSITE-ASSETS/assets';
 
-/** Build a full bucket URL from a path relative to assets/ */
+/** Arma la dirección completa de un archivo a partir de su ruta dentro de assets/ */
 export function bucketUrl(path: string): string {
-  return `${BUCKET_BASE}/${path}`;
+  return `${ASSETS_BASE}/${path}`;
+}
+
+/** Convierte un link del bucket anterior en el del mismo archivo en Vercel Blob. */
+export function toAssetUrl(url: string): string {
+  if (url.startsWith(LEGACY_BUCKET_BASE)) {
+    return ASSETS_BASE + url.slice(LEGACY_BUCKET_BASE.length);
+  }
+  return url;
+}
+
+/** Aplica `toAssetUrl` a todos los textos de una respuesta de Sanity, sin importar su forma. */
+export function withAssetUrls<T>(value: T): T {
+  if (typeof value === 'string') {
+    return toAssetUrl(value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => withAssetUrls(item)) as T;
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withAssetUrls(item)]),
+    ) as T;
+  }
+  return value;
 }
 
 /* ── Home ──────────────────────────────────────────────────────── */
@@ -19,31 +46,40 @@ export const HERO_REEL_VIDEO = bucketUrl('hero-reel-home.mp4');
 export const HERO_REEL_POSTER = '/hero-poster.webp';
 
 export const ABOUT_GIF = bucketUrl('gif-nosotros.gif');
+/** La misma animación como video: se ve igual y pesa una cuarta parte */
+export const ABOUT_VIDEO = bucketUrl('video-nosotros.mp4');
 
 
 /* ── Client Logos ──────────────────────────────────────────────── */
 
 export const CLIENT_LOGOS = [
-  { name: 'Pantene', src: bucketUrl('logos-clientes/client-pantene.png') },
-  { name: 'Vick', src: bucketUrl('logos-clientes/client-vick.png') },
-  { name: 'Pampers', src: bucketUrl('logos-clientes/client-pampers.png') },
   { name: 'Philco', src: bucketUrl('logos-clientes/client-philco.png') },
-  { name: 'Noblex', src: bucketUrl('logos-clientes/client-noblex.png') },
   { name: 'Cabify', src: bucketUrl('logos-clientes/client-cabify.png') },
+  { name: 'Pantene', src: bucketUrl('logos-clientes/client-pantene.png') },
+  { name: 'Noblex', src: bucketUrl('logos-clientes/client-noblex.png') },
   { name: 'Oral-B', src: bucketUrl('logos-clientes/client-oralb.png') },
-  { name: 'Siam Motos', src: bucketUrl('logos-clientes/client-siammotos.png') },
-  { name: 'OPPO', src: bucketUrl('logos-clientes/client-oppo.png') },
-  { name: 'H&S', src: bucketUrl('logos-clientes/client-h&s.png') },
+  { name: 'Burger King', src: bucketUrl('logos-clientes/client-burgerking.png') },
+  { name: 'LG', src: bucketUrl('logos-clientes/client-lg.png') },
   { name: 'Gillette', src: bucketUrl('logos-clientes/client-gillette.png') },
-  { name: 'Always', src: bucketUrl('logos-clientes/client-always.png') },
-  { name: 'Herbal Essences', src: bucketUrl('logos-clientes/client-herbal.png') },
-  { name: 'Venus', src: bucketUrl('logos-clientes/client-venus.png') },
-  { name: 'Bosch', src: bucketUrl('logos-clientes/client-bosch.png') },
-  { name: 'Cher', src: bucketUrl('logos-clientes/client-cher.png') },
-  { name: 'Allure', src: bucketUrl('logos-clientes/client-allure.png') },
-  { name: 'Fixodent', src: bucketUrl('logos-clientes/client-fixodent.png') },
-  { name: 'Downy', src: bucketUrl('logos-clientes/client-downy.png') },
+  { name: 'Newsan', src: bucketUrl('logos-clientes/client-newsan.png') },
+  { name: 'Pampers', src: bucketUrl('logos-clientes/client-pampers.png') },
+  { name: 'El Cronista', src: bucketUrl('logos-clientes/client-cronista.png') },
+  { name: 'Old Spice', src: bucketUrl('logos-clientes/client-oldspice.png') },
   { name: 'ATMA', src: bucketUrl('logos-clientes/client-atma.png') },
+  { name: 'Vick', src: bucketUrl('logos-clientes/client-vick.png') },
+  { name: 'Chupa Chups', src: bucketUrl('logos-clientes/client-chupachups.png') },
+  { name: 'Head & Shoulders', src: bucketUrl('logos-clientes/client-h&s.png') },
+  { name: 'Siam Motos', src: bucketUrl('logos-clientes/client-siammotos.png') },
+  { name: 'Always', src: bucketUrl('logos-clientes/client-always.png') },
+  { name: 'Bosch', src: bucketUrl('logos-clientes/client-bosch.png') },
+  { name: 'Herbal Essences', src: bucketUrl('logos-clientes/client-herbal.png') },
+  { name: 'Ilolay', src: bucketUrl('logos-clientes/client-ilolay.png') },
+  { name: 'Venus', src: bucketUrl('logos-clientes/client-venus.png') },
+  { name: 'Secret', src: bucketUrl('logos-clientes/client-secret.png') },
+  { name: 'Downy', src: bucketUrl('logos-clientes/client-downy.png') },
+  { name: 'Hit', src: bucketUrl('logos-clientes/client-hit.png') },
+  { name: 'Fixodent', src: bucketUrl('logos-clientes/client-fixodent.png') },
+  { name: 'Cher', src: bucketUrl('logos-clientes/client-cher.png') },
   { name: 'Mariacher', src: bucketUrl('logos-clientes/client-mariacher.png') },
 ] as const;
 

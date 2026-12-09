@@ -50,16 +50,54 @@
     "viewMore": "Ver más",
     "cta": "Contactanos",
     "clientsTitle": "[clientes]",
-    "clientsAriaLabel": "Logos de nuestros clientes"
+    "clientsAriaLabel": "Logos de nuestros clientes",
+    "clientsHeadline": "Marcas que _confían_",
+    "clientsLead": "Marcas que nos eligen para crear ideas que no pasen desapercibidas.",
+    "prevWork": "Trabajo anterior",
+    "nextWork": "Trabajo siguiente",
+    "goToWork": "Ir al trabajo {number}: {brand}",
+    "playReel": "Play reel",
+    "closeReel": "Cerrar video",
+    "playVideo": "Reproducir",
+    "pauseVideo": "Pausa",
+    "soundOn": "Activar sonido",
+    "soundOff": "Silenciar",
+    "viewProject": "Ver proyecto",
+    "manifestoLabel": "//quiénes somos",
+    "manifesto": "Generar *ideas* _que_ *trascienden* formatos _y_ _el_ paso _del_ *tiempo*",
+    "awards": {
+      "label": "[premios 2026]",
+      "heading": "Ideas que también ganan",
+      "scroll": "Scroll",
+      "medals": {
+        "gp": "Grand Prix",
+        "gold": "Oro",
+        "silver": "Plata",
+        "bronze": "Bronce"
+      },
+      "total": "{count, plural, one {# premio} other {# premios}}",
+      "ranking": "#{position} en el ranking de agencias",
+      "highlight": "Campaña destacada",
+      "viewAll": "Ver todos los premios"
+    }
+  },
+  "RotateHint": {
+    "label": "Girá tu celular para verlo completo",
+    "skip": "Ver igual"
   },
   "WorksPage": {
     "viewMore": "Ver más",
     "empty": "No se han encontrado trabajos.",
     "filters": {
       "all": "Todos"
-    }
+    },
+    "heading": "Trabajos",
+    "count": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "viewProject": "Ver proyecto"
   },
   "WorkDetailPage": {
+    "case": "Video del caso",
+    "playCase": "Ver el caso",
     "section": "Trabajos",
     "development": "Desarrollo",
     "rationale": "Racional",
@@ -81,6 +119,9 @@
     "ourStoryTitle": "Nuestra historia",
     "ourStoryParagraph1": "En el año 2025 nace Agens, con el apoyo del grupo Newsan, juntando personas de diferentes disciplinas para crear un espacio diferente donde la creatividad es el corazón del negocio.",
     "ourStoryParagraph2": "Actualmente la agencia trabaja con clientes tanto del grupo Newsan como externos.",
+    "capabilitiesHeadline": "Somos una agencia con capacidad end to end.",
+    "capabilitiesLead": "Ofrecemos soluciones a la velocidad de la cultura.",
+    "capabilitiesList": "Estrategia, creatividad, diseño, diseño web, producción, producción IA, RRSS y UGCs",
     "cta": "Contactanos"
   },
   "ContactPage": {

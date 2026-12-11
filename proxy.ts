@@ -5,7 +5,8 @@ export default createMiddleware(routing);
 
 export const config = {
   matcher: [
-    // Match all pathnames except internal Next.js paths and static files
-    '/((?!_next|_vercel|.*\\..*).*)',
+    // Match all pathnames except the API, internal Next.js paths and static files.
+    // La API queda afuera: si pasa por acá, el redireccionamiento de idiomas la manda a una ruta que no existe.
+    '/((?!api|_next|_vercel|.*\\..*).*)',
   ],
 };

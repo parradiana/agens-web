@@ -9,6 +9,15 @@ export function ContactModal() {
   const { isOpen, closeModal } = useContactModal();
   const t = useTranslations('ContactPage');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [wasOpen, setWasOpen] = useState(isOpen);
+
+  // Al cerrar el modal el formulario vuelve a su estado inicial
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (!isOpen) {
+      setStatus('idle');
+    }
+  }
 
   // Close on Escape key
   useEffect(() => {
@@ -32,13 +41,6 @@ export function ContactModal() {
     };
   }, [isOpen]);
 
-  // Reset form status when modal closes
-  useEffect(() => {
-    if (!isOpen) {
-      setStatus('idle');
-    }
-  }, [isOpen]);
-
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus('sending');
@@ -54,6 +56,7 @@ export function ContactModal() {
           email: formData.get('email'),
           subject: formData.get('subject'),
           message: formData.get('message'),
+          website: formData.get('website'),
         }),
       });
       if (!res.ok) {
@@ -112,6 +115,15 @@ export function ContactModal() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col gap-[14px]">
+                    {/* Campo trampa para bots: queda fuera de la vista y del orden de tabulación */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                    />
                     {/* Nombre y apellido */}
                     <div className="flex flex-col gap-[4px]">
                       <label htmlFor="modal-name" className="font-sans text-[20px] uppercase text-white md:text-[25px]">

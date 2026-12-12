@@ -3,6 +3,8 @@ import { defineRouting } from 'next-intl/routing';
 export const routing = defineRouting({
   locales: ['es', 'en'] as const,
   defaultLocale: 'es',
+  // Sin el encabezado `Link` automático: la librería lo arma con el host que manda el pedido.
+  alternateLinks: false,
   pathnames: {
     '/': '/',
     '/trabajos': {

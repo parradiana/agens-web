@@ -16,6 +16,16 @@ export function bucketUrl(path: string): string {
   return `${ASSETS_BASE}/${path}`;
 }
 
+/** Indica si una dirección es https y apunta al almacén de assets del sitio. */
+export function isAssetUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.host === new URL(ASSETS_BASE).host;
+  } catch {
+    return false;
+  }
+}
+
 /** Convierte un link del bucket anterior en el del mismo archivo en Vercel Blob. */
 export function toAssetUrl(url: string): string {
   if (url.startsWith(LEGACY_BUCKET_BASE)) {

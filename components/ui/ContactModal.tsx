@@ -9,6 +9,15 @@ export function ContactModal() {
   const { isOpen, closeModal } = useContactModal();
   const t = useTranslations('ContactPage');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [wasOpen, setWasOpen] = useState(isOpen);
+
+  // Al cerrar el modal el formulario vuelve a su estado inicial
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (!isOpen) {
+      setStatus('idle');
+    }
+  }
 
   // Close on Escape key
   useEffect(() => {
@@ -30,13 +39,6 @@ export function ContactModal() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
-
-  // Reset form status when modal closes
-  useEffect(() => {
-    if (!isOpen) {
-      setStatus('idle');
-    }
   }, [isOpen]);
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {

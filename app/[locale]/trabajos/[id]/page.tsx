@@ -16,6 +16,7 @@ import { HomeFooter } from '@/components/sections/HomeFooter';
 import { DarkTheme } from '@/components/ui/DarkTheme';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { formatWorkDate } from '@/lib/utils';
+import { isAssetUrl } from '@/lib/assets';
 
 type Props = {
   params: Promise<{ locale: string; id: string }>;
@@ -35,8 +36,14 @@ async function resolveCaseVideoUrl(work: WorkDetail): Promise<string | undefined
   }
 
   const candidate = work.heroVideoUrl.replace('/hero-', '/caso-');
+  // La dirección viene del studio: el servidor sólo consulta el almacén de assets del sitio
+  if (!isAssetUrl(candidate)) {
+    return undefined;
+  }
+
   const response = await fetch(candidate, {
     method: 'HEAD',
+    redirect: 'error',
     next: { revalidate: 3600 },
     // Desde el servidor el bucket suele tardar unos 6 s en contestar: el tope sólo corta una espera sin fin
     signal: AbortSignal.timeout(20000),

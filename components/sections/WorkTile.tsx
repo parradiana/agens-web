@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { CoverImage } from '@/components/ui/CoverImage';
 import { Link } from '@/i18n/navigation';
+import { accentColorOrDefault } from '@/lib/utils';
 
 interface Props {
   slug: string;
@@ -42,7 +43,7 @@ export function WorkTile({
   return (
     <article
       className={featured ? 'md:col-span-2' : ''}
-      style={{ '--accent': accentColor || 'var(--color-red)' } as CSSProperties}
+      style={{ '--accent': accentColorOrDefault(accentColor) } as CSSProperties}
     >
       <Link href={{ pathname: '/trabajos/[id]', params: { id: slug } }} className="group block">
         <div

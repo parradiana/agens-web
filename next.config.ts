@@ -22,6 +22,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // El panel de Sanity vive sólo en /es/studio (basePath en sanity.config.ts)
+  async redirects() {
+    return [
+      {
+        source: '/en/studio/:path*',
+        destination: '/es/studio/:path*',
+        permanent: false,
+      },
+    ];
+  },
   // Las direcciones *.vercel.app son de revisión: se les pide a los buscadores que no las indexen.
   // El dominio propio del sitio no recibe este encabezado.
   async headers() {

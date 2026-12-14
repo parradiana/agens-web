@@ -9,6 +9,7 @@ import { ReelPlayer } from '@/components/ui/ReelPlayer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { enterLandscapeFullscreen, exitLandscapeFullscreen } from '@/lib/landscape-fullscreen';
 import { usePortraitPhone } from '@/lib/use-portrait-phone';
+import { accentColorOrDefault } from '@/lib/utils';
 import type { FeaturedWork } from '@/lib/sanity/types';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -76,7 +77,7 @@ export function HomeWorksShowcaseClient({ works }: Props) {
   const total = works.length;
   const work = works[slide.index];
   const title = work.title[locale];
-  const accent = work.accentColor || 'var(--color-red)';
+  const accent = accentColorOrDefault(work.accentColor);
   // Los nombres largos se achican para no salirse de la pantalla
   const brandSize = `clamp(28px, min(11.5vw, ${(150 / Math.max(work.brand.length, 1)).toFixed(1)}vw), 260px)`;
 

@@ -71,3 +71,18 @@ export function formatWorkDate(dateStr: string, locale: string): string {
 
   return formatUpperMonthYear(date, locale);
 }
+
+const DEFAULT_ACCENT = 'var(--color-red)';
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+
+/**
+ * Color de marca de un trabajo para usar en estilos.
+ * El panel exige un hex de 6 dígitos, pero el valor se vuelve a validar acá porque va directo al CSS.
+ */
+export function accentColorOrDefault(value?: string): string {
+  if (value && HEX_COLOR.test(value)) {
+    return value;
+  }
+
+  return DEFAULT_ACCENT;
+}

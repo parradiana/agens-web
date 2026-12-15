@@ -84,7 +84,7 @@ export function ContactModal() {
             onClick={closeModal}
           >
             <div
-              className="relative w-full max-w-[912px] max-h-[90vh] overflow-hidden"
+              className="relative w-full max-w-[912px] max-h-[90dvh] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Background */}
@@ -101,8 +101,12 @@ export function ContactModal() {
                 </svg>
               </button>
 
-              {/* Scrollable content */}
-              <div className="relative z-10 h-full max-h-[90vh] overflow-y-auto px-[30px] pb-[60px] pt-[100px] md:px-[50px] md:py-[70px]">
+              {/* Contenido con scroll propio. `data-lenis-prevent` deja que la rueda y el trackpad lo muevan:
+                  con el modal abierto el scroll suavizado está pausado y, si no, se come esos eventos */}
+              <div
+                data-lenis-prevent
+                className="relative z-10 h-full max-h-[90dvh] overflow-y-auto overscroll-contain px-[30px] pb-[60px] pt-[100px] md:px-[50px] md:py-[70px]"
+              >
                 {status === 'success' ? (
                   <div className="flex min-h-[300px] flex-col items-center justify-center gap-8 text-center">
                     <p className="font-sans text-[20px] text-white">{t('form.success')}</p>
@@ -193,7 +197,9 @@ export function ContactModal() {
                     </div>
 
                     {status === 'error' && (
-                      <p className="font-sans text-[14px] text-red-400">{t('form.error')}</p>
+                      <p role="alert" className="font-sans text-[16px] text-red-400">
+                        {t('form.error')}
+                      </p>
                     )}
 
                     {/* Submit */}
